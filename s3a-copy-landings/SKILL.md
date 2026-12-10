@@ -27,7 +27,7 @@ Produce el copy customer-facing de cada variante de landing, listo para pegar en
 
 ## Flujo
 
-**Paso 1 [LATENT] — Reglas de copy por piloto.** Fijar arriba del doc las reglas duras: sin em-dash en el copy en español (en inglés OK); marca por idioma si hay 2 dominios; español nativo, no traducción; nada de testimonios/números inventados (van como `[ABIERTO: ...]`); posiciones gastadas del competitive prohibidas como eje central.
+**Paso 1 [LATENT] — Reglas de copy por piloto.** Fijar arriba del doc las reglas duras: sin em-dash en el copy en español (en inglés OK); marca por idioma si hay 2 dominios; español nativo, no traducción; nada de testimonios/números inventados (van como `[ABIERTO: ...]`); posiciones gastadas del competitive prohibidas como eje central; y todo lo de `_backbone.md § Lo que no se dice` (límites del colegio o la matrícula, mensajes prohibidos por segmento, nada de colegas con nombre). Si esa sección tiene `[ABIERTO]` en un rubro regulado, el copy no sale hasta cerrarlo.
 
 **Paso 2 [LATENT] — Copy por landing.** Para cada landing del backbone, escribir sección por sección: hero (pain point + subhead + CTA + microcopy de confianza), "persona real / diferencial", sección educativa mid-page para tráfico frío, pricing/tiers visibles, social proof (con `[ABIERTO]` si no hay casos reales), timeline de onboarding, FAQ que maneja objeciones reales, CTA final + footer con disclaimer de alcance del servicio.
 

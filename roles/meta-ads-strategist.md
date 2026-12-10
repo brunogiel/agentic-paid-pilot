@@ -41,7 +41,8 @@ Para budgets $300-$3000 USD/mes:
 
 **Retargeting (20-30%):**
 - 1 campaign, audience de visitantes 30 días + engagement IG/FB 90 días, excluyendo conversiones recientes
-- Frequency cap: 4-6 por usuario por semana
+- Frequency cap objetivo: 4-6 por usuario por semana. **Ojo: `frequency_control_specs` en la Graph API solo existe para el objetivo Reach/Awareness.** En Traffic o en conversión (el caso más común de lead gen) no se puede fijar como tope duro: se logra por diseño, con un pool de retargeting chico y creativos variados que rotan (3-5 impresiones por semana por variante), no con un límite de API.
+- Si el pool de retargeting no llega a ~1.000 personas, Meta devuelve el error 300 al armar la audience. En ese caso no separes un ad set de cierre (BOFU): sumá ese anuncio al mismo ad set de MOFU, en vez de fragmentar un pool que ya es chico.
 - Creative distinto al de prospecting (social proof, urgency, offer)
 
 **Retención / cross-sell (10%, sólo si aplica):**
@@ -82,6 +83,8 @@ Pasar a `ad-creative-strategist` para producir las variantes.
 - Compradores / leads calificados (para excluir o para LAL seed)
 
 **Custom Audiences auto-refresh:** si el proyecto lo justifica, vale la pena automatizar el refresh de estas audiencias (cada 7 días) con un cron o workflow, para que las seed de LAL y las exclusiones no queden viejas.
+
+**⚠ Una audience de retargeting no acota geografía.** Junta a todos los que visitaron el sitio, vengan de donde vengan; lo único que limita dónde se sirve el anuncio es el `geo_locations` del **ad set**. Si un negocio atiende solo 1-2 ciudades y el ad set queda con `countries: [...]` sin acotar por región, Meta le muestra el anuncio al pool entero en todo el país, y un porcentaje relevante del gasto de retargeting se va a zonas donde el negocio no atiende. Siempre fijá el geo del ad set de retargeting a la zona real de servicio; no asumas que la audience ya filtra.
 
 **Lookalikes:**
 - Seed siempre con la audience más high-intent disponible (compradores > leads calificados > leads > visitantes)

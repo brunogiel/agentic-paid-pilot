@@ -35,6 +35,7 @@ La pieza clave NO es el CRM: **es un endpoint propio server-side entre el form y
 - **Stage por reglas al entrar** (calificado No→Descartado; fuente de nurture→Nurture; fuente desconocida→New conservador, que lo revise un humano).
 - **El stage solo avanza, nunca retrocede**: si un humano ya movió el lead, un POST tardío del funnel no lo degrada. La única pisada permitida es descartar.
 - **Nunca romper el flujo del usuario**: timeouts cortos (3s) en todo lo externo y responder `ok: true` aunque el CRM falle (con log del error). El usuario siempre llega a la thank-you.
+- **El form nunca dice «enviado» si el lead no quedó guardado en ningún lado.** El `ok: true` de arriba vale porque el log crudo ya tiene el lead. Si el endpoint no responde, o el lead no llegó ni al log, el form muestra un error claro y ofrece el WhatsApp o el teléfono como salida. Nada de `catch` que pinta la thank-you igual: un lead perdido en silencio no aparece en ningún reporte.
 - **Modo dry** para smoke tests (`?dry=1` o un marcador en el email) que corta ANTES de tocar CRM o notificaciones.
 - **Log crudo de cada lead** (console/archivo) como red final: si todo lo demás falla, el lead se recupera del log.
 - Respetar los límites del CRM destino (largos de texto, tipos): truncar antes de mandar, no perder el lead por un 400.

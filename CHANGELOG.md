@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.8.0 (2026-12-09)
+
+- **Siete reglas nuevas, cada una donde corresponde en el flujo.** `s3e` suma el bloque de **rubro
+  sensible** (salud, legal, finanzas personales): píxel en lista cerrada de URLs, `autoConfig` y
+  `disablePushState` apagados, `Referrer-Policy: strict-origin`, solo eventos estándar sin
+  parámetros, un píxel por dominio y pauta sin remarketing; `s3f` lo vuelve un FAIL bloqueante.
+  `canal-whatsapp` suma la **atribución por prefijo** (WhatsApp no pasa UTM: el origen va en el
+  `text=` del `wa.me`). `s1a` suma el **Paso 0, huella propia**: si el negocio ya existe, relevá su
+  nombre, homónimos, ficha de Google, redes y web antes del competitive. `_backbone.md` suma
+  **§ Lo que no se dice** para rubros regulados, y `s3a` la lee como regla dura. `captura-y-crm`
+  suma la invariante **el form nunca dice «enviado» si el lead no quedó guardado**, que `s3f`
+  prueba con el webhook roto a propósito. `s0` suma la **pregunta cero**: ¿contesta el dueño o
+  alguien que lo representa? Lo de segunda mano se marca `(según X, a confirmar)`.
+- **Nuevo: `scripts/probar_eventos.py`.** Abre la landing en celular y en compu, clickea cada
+  WhatsApp, teléfono y form, intercepta todo (nada llega a GA4, a Meta ni al CRM) y exige **un solo**
+  lead por acción: caza el doble conteo y el contacto que no mide. Con `--sensible` controla además
+  qué le llega a Meta. Entra en `s3f` Paso 2.
+- **Nuevo: `s2a-modelar-funnel/generar-cac-tracker.py`**, el generador del xlsx que `s2a` ya pedía.
+  Deja el modelo en blanco con tres hojas (`LEEME`, `ESTIMADOS`, `TRACKER`) y fórmulas vivas,
+  recalcula con LibreOffice y falla si alguna fórmula queda sin valor o mal tipada. `s4a` suma la
+  regla **el reporte es una vista, no la fuente**: los números viven en la hoja `TRACKER` y el
+  reporte los lee de ahí.
+- **Gotchas nuevos en los roles y en el swipe.** `meta-ads-strategist`: el tope de frecuencia
+  (`frequency_control_specs`) solo existe para el objetivo Reach; un pool de retargeting menor a
+  ~1.000 da el error 300, así que no se separa un ad set de cierre; y una audience de retargeting no
+  acota la geografía, hay que fijarla en el ad set. `campaign-auditor`: con budgets chicos el gasto
+  se esconde en «Otros términos» (reportá ese porcentaje primero) y las variantes cercanas se
+  cuelan pese a las negativas. `ad-creative-strategist`: cada variante de test declara qué variable
+  cambia y qué número la escala o la apaga. `s1c`: si el segundo corte deja menos de 10 avisos es un
+  hallazgo y no se rellena, `SWIPE_NOISE` no alcanza contra el ruido del mismo rubro, y un aviso
+  con `{{product.name}}` sin reemplazar es un aviso roto.
+
 ## 1.7.2 (2026-09-25)
 
 - **`s3b` suma un criterio que se decide antes de comprar el dominio y no se puede deshacer barato:

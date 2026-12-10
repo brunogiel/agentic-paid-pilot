@@ -74,6 +74,8 @@ tengas una).
 11. **El primer email de un gate nuevo lleva un bloque "Estado" especial**, distinto del gestalt de números de los días siguientes: qué se prendió, por qué, y si hay creativos nuevos, una foto de cada uno. A partir del segundo reporte, el Estado vuelve al gestalt normal.
 12. **Leads (captura) vs Agendas (cierre) van separados.** CPL = gasto ÷ leads capturados (señal de tope de embudo). CPA = gasto ÷ agendas (la métrica que decide el gate). Reportar los dos, pero el veredicto del gate lo da el CPA, no el CPL.
 
+Una regla más, que vale tanto como las 12: **el reporte es una vista, no la fuente.** Si el modelo de `s2a-modelar-funnel` tiene la hoja `TRACKER` (seguimiento diario real), los números viven ahí y el reporte los lee de esa hoja en vez de reconstruirlos en cada corrida. El `.md` de la semana archiva esa vista.
+
 **Paso 3 [LATENT]: Comunicación con partners.** Formato que sostuvo múltiples intercambios sin fricción en un piloto real:
 - **4 baldes fijos**: tareas / decisiones tomadas / decisiones pendientes / preguntas para terceros, con IDs estables por ítem (T#, D#, P#, E#) y una tabla de ruteo (item → tipo → destino). El partner responde en bloque ("T1 a T17 ok, ajusto que...") en vez de tener que releer todo.
 - **Cruzar reunión + mails posteriores explícitamente.** Si hubo una reunión y después un mail sobre el mismo tema, señalar el choque entre ambos en vez de resolverlo solo ("la reu decía X, el mail dice Y, ¿cuál priorizamos?"). No decidir en silencio cuál manda.

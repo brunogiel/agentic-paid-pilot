@@ -24,6 +24,8 @@ Decide si el vertical merece un piloto y deja las bases para construirlo. Es el 
 
 ## Flujo
 
+**Paso 0 [LATENT] — ¿El negocio ya existe?** Preguntale al operador si el negocio ya tiene web, ficha de Google, redes o reseñas. Si no tiene, salteá este paso. Si tiene, relevá: qué aparece al buscar el nombre (y nombre + ciudad), homónimos, la ficha de Google (reclamada o no, reseñas, puntaje), las redes (seguidores, última publicación) y la web actual (si anda en el celular, qué CTA tiene, si está indexada). Va a `1.research.md § Huella propia`, con URLs. El piloto parte de lo que ya hay: una cuenta con seguidores o reseñas juega a favor; una ficha que tiene un homónimo o un competidor, en contra.
+
 **Paso 1 [LATENT] — Checklist de mercado (9 criterios).** Correr los 9 criterios de tu checklist de criterios de negocio (canal digital · fragmentación · slot · unit economics · compound/asimetría · mercado estable · no-VCs · escalabilidad · AI). Para cada uno: ✅/⚠️/❌ + nota + next step. Cerrar con "**X/9 → AVANZAR / NO**". Los ⚠️/❌ no bloquean: se validan en el piloto, pero se nombran.
 
 **Paso 2 [LATENT][FANOUT] — Competitive.** Identificar los players del mercado (web search + el swipe de ads como insumo). Si hay >5 players relevantes, spawnear un `Agent` por player (o por grupo) con prompt autocontenido y retorno JSON `{player, tipo, pricing, diferenciador, threat}`; el padre arma el mapa. Producir: lenses de análisis (2-3 ejes que importan en este mercado), **posiciones sin ocupar**, posiciones gastadas (clichés a evitar), mapa de players. Detalle a `competitive-brief.md`, resumen a `1.research.md`.

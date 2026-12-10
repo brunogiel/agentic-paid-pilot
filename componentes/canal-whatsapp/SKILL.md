@@ -35,6 +35,7 @@ En muchos verticales (sobre todo LATAM y servicios) el lead no llena un form: es
 - **Los errores del LLM nunca llegan al chat como respuesta**: un 401, "credit balance too low" o timeout se suprime, el chat queda en hold y se alerta al dueño por otro canal. Un lead real no puede recibir un error de auth como "respuesta".
 - **Un solo dueño por chat**: un único proceso responde cada mensaje. Dos bots o bot+humano simultáneos sin coordinación = respuestas duplicadas.
 - **Regla dura para routers multi-caso**: si el número atiende varios casos de uso, el fallback de "no reconocido" va a **hold silencioso**, nunca a un funnel de negocio como default. Anécdota real: un bot cuyo default era el funnel de un piloto ya cerrado le respondió 3 veces, con el pitch del negocio, en un chat ajeno que nada tenía que ver. Si el número atiende UN solo caso, el riesgo es menor (todo lo que entra es de ese caso), pero el hold para lo raro sigue siendo más sano que forzar una respuesta.
+- **Atribución por prefijo**: WhatsApp no pasa UTM. Cada link `wa.me` de landing o de campaña (y el mensaje armado de un anuncio click-to-WhatsApp) lleva un prefijo propio en el `text=`: «Hola, vengo de la web», «vengo de Instagram». El bot lee el prefijo y lo guarda como canal del lead en el CRM. Sin prefijo, el lead de WhatsApp queda sin origen.
 - **Registro de leads validado server-side**: lo que el bot extrae (industria, facturación, etc.) se valida contra listas cerradas antes de tocar el CRM; el LLM propone, el endpoint valida.
 
 ### Success metrics

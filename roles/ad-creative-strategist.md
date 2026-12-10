@@ -163,7 +163,7 @@ Cuando se invoca, entregar:
 
 ### Para ambos
 - **Plan de rotación / refresh:** cuándo testear next round, qué señales miramos
-- **Variantes de test** (no más de 3 hipótesis por ronda)
+- **Variantes de test** (no más de 3 hipótesis por ronda). Cada una se declara antes de prender, en una línea: **qué variable cambia** (hook, formato, mensaje u oferta: una sola por variante) y **qué número la escala y cuál la apaga** (ej. CPL calificado < $X a los N leads → escala; > $Y → se apaga). Una variante sin variable aislada no enseña nada, aunque gane.
 
 ---
 
