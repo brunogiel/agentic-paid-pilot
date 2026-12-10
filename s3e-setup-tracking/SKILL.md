@@ -40,7 +40,18 @@ Produce el plan de implementación de tracking del piloto: qué crear en cada pl
 - **Meta Pixel:** pixel ID; PageView en todas las páginas; Lead event en thank-you; domain verification en BM.
 - **Meta CAPI:** ¿sí o no? Si el form manda datos via n8n: event_id generado en el form + mismo event_id en el payload n8n → Meta CAPI endpoint. Checklist de dedup en Test Events tab.
 - **Session recordings + heatmaps (capa cualitativa, recomendado):** una herramienta gratuita tipo Microsoft Clarity, instalada como un tag más de GTM (cero config extra). No mide conversiones: muestra QUÉ hacen las sesiones. En el piloto real fue la única fuente que probó que la gente navegaba largo y avanzaba por la página sin agendar (cuello de oferta/confianza, no de tráfico ni de tracking); GA4 y el CRM solo daban conteos. Barato de instalar el día 0, imposible de reconstruir después.
-- **UTM naming convention:** `utm_source` (google/meta/linkedin), `utm_medium` (cpc), `utm_campaign` (nombre de la campaña, slug), `utm_content` (nombre del ad group / adset), `utm_term` (keyword para Google). Tabla de ejemplos concretos para este piloto.
+- **UTM naming convention:** `utm_source` (google/meta/linkedin), `utm_medium` (cpc), `utm_campaign` (nombre de la campaña, slug), `utm_content` (nombre del ad group / adset), `utm_term` (keyword para Google). Tabla de ejemplos concretos para este piloto. WhatsApp no pasa UTM: el origen va en el prefijo del mensaje armado del `wa.me` (ver `componentes/canal-whatsapp` § Invariantes, «Atribución por prefijo»).
+
+🔴 **Si el rubro es sensible (salud, legal, finanzas personales), el píxel mide poco y no recibe nada.** Meta trata como salud a odontología, kinesiología, medicina, nutrición, estética y bienestar. Un error restringe la cuenta, el portafolio o el dominio entero. Que Meta marque el píxel como salud no es una sanción: en un consultorio pasa casi seguro, y a veces no deja optimizar por `Lead`. La sanción llega por mandarle datos de salud. Reglas, por default en todo piloto de rubro sensible:
+- **Lista cerrada, no lista negra.** El píxel mide solo en las URLs listadas: home, servicios en general, sobre mí y privacidad. Nunca en una página que nombra un servicio, un síntoma o un problema. Una página nueva queda afuera hasta que se suma a la lista.
+- **Apagar lo que Meta lee solo:** `autoConfig: false` (lee el texto de los botones, el JSON-LD y los metadatos), `disablePushState: true` (cuenta visitas al navegar, también fuera de la lista), y en Events Manager «Coincidencia avanzada automática» y «Configuración automática de eventos».
+- **`Referrer-Policy: strict-origin`** en el sitio. Sin eso, el píxel manda la URL de la página anterior.
+- **Solo eventos estándar, sin parámetros.** Nada de eventos tipo `turno_implantes` ni de lo que escribió la persona.
+- **URLs sin datos:** nada de `?motivo=` ni `?tratamiento=`.
+- **Un píxel por dominio, en un portafolio del cliente.** Dos píxeles en el mismo dominio no aíslan nada. Nunca uno nuevo para esquivar una restricción: Meta lo toma como elusión. Un público no sensible (por ejemplo, un taller online) va en un dominio aparte, decidido antes de pautar.
+- **Mail y teléfono, solo hasheados por CAPI.** Nunca en el píxel.
+- **Pauta.** En Google, sin remarketing ni listas propias (política de salud y situaciones personales; verificarla en el momento) y arrancar por búsqueda local. En Meta, el público sensible va con anuncios que abren WhatsApp, que dependen menos del píxel, y avisos sin atributos personales («¿Te duele la espalda?» no; «Kinesiología en tu ciudad» sí).
+- Antes de pautar, revisar el dominio en Events Manager (avisos de «datos potencialmente infractores») y la categoría del dataset.
 
 **Paso 3 [DET] — Orden de implementación.** Secuencia con dependencias explícitas:
 1. Verificar dominio en Meta BM (bloquea todo lo de Meta).

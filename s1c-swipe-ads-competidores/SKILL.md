@@ -73,10 +73,12 @@ primero los ángulos posibles y después tildar cuáles aparecen, nunca al revé
 - ≥10 ads relevantes capturados (tras filtrar ruido), con creatividades descargadas.
 - Split por idioma cuando el mercado es bilingüe.
 - ≥1 gap de mensaje identificado (ángulo/idioma que nadie usa) para el research + los wedges.
+- Ningún curso, aviso de empleo, software ni ad de otro geo quedó contado como competidor. Si el segundo corte deja menos de 10 ads, eso no es una falla del swipe: es el hallazgo de que el rubro tiene poca competencia directa en Meta. Se anota en `1.research.md` con el número, y **no** se rellena la lista con ads que no son competencia para llegar a 10.
 
 ## Troubleshooting
 
 - **El Ad Library US no expone geo ni spend:** no se puede saber a quién targetean ni cuánto gastan; solo copy/creatividad. Anotarlo como limitación.
-- **Ruido por match de palabra suelta:** ajustar `SWIPE_NOISE`; el filtro `RELEVANT`/`NOISE` es lo único específico del rubro.
+- **Ruido por match de palabra suelta:** ajustar `SWIPE_NOISE`; el filtro `RELEVANT`/`NOISE` es lo único específico del rubro. Ojo: `SWIPE_NOISE` tapa ruido de OTRO rubro (`arthritis`, `playground`), pero no sirve contra el ruido del MISMO rubro. Un curso de pastelería y una pastelería usan las mismas palabras, así que ninguna regex los separa. Para eso está el Paso 2b.
+- **El swipe tiene ads con `{{product.name}}` o llaves sin reemplazar:** es el ad que salió roto del editor del anunciante, no un bug del script. Se descarta: no se le puede leer el ángulo. El Paso 2b los marca `no_se_entiende` solo.
 - **Videos pesados:** el script baja SD (no HD) a propósito. Si falla una descarga, queda registrado `[FAIL]` y sigue (no aborta el swipe).
 - **No re-scrapear de gusto:** `ad-library-raw.json` es el input estable; re-correr `build_swipe.py` sobre él es gratis e idempotente.

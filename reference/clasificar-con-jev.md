@@ -157,14 +157,14 @@ se paga en gente que nunca llega.
 
 ## Back-test medido
 
-Las 4 corridas, todas contra material de un piloto ya cerrado (servicios de contabilidad para
-negocios chicos en Estados Unidos). **Costo total: USD 0,002.**
+Las 4 corridas, todas contra material de un piloto ya cerrado de un servicio profesional.
+**Costo total: USD 0,002.**
 
 | Pack | Set | Resultado |
 |---|---|---|
 | `ads.json` | 16 avisos que pasó la regex | 6 competidores reales, 10 descartados (ver abajo) |
 | `negativas.json` | 16 de basura universal + 7 que habían bloqueado clientes | 20/23 con el texto pelado · 7/7 en la basura universal · los 3 fallos se arreglan con contexto |
-| `keywords.json` | 12 keywords etiquetadas a mano | 9/12 exacto. En `bookkeeping prices` jev tenía razón y la etiqueta estaba mal: el propio `s1b` avisa que el que pregunta el precio compra |
+| `keywords.json` | 12 keywords etiquetadas a mano | 9/12 exacto. En `<servicio> prices` jev tenía razón y la etiqueta estaba mal: el propio `s1b` avisa que el que pregunta el precio compra |
 | `players.json` | 5 competidores reales del rubro | el orden que daría una persona, y comparable entre ellos porque la rúbrica es fija |
 
 ### El detalle del swipe
@@ -172,13 +172,13 @@ negocios chicos en Estados Unidos). **Costo total: USD 0,002.**
 Sobre 32 avisos crudos de la biblioteca de anuncios, la regex dejó pasar 16. De esos 16, **10 no
 eran competencia**:
 
-- **Una «masterclass de impuestos».** Le vende un curso a quien quiere *ser* contador. Entró por
+- **Una «masterclass» del rubro.** Le vende un curso a quien quiere *ser* profesional del rubro. Entró por
   contener la palabra del rubro. Era el primer aviso del archivo.
 - **Tres avisos que le venden formación, coaching y plantillas de contenido a colegas del
   rubro.** Se pelean otro cliente, no el nuestro.
-- **Dos de software y uno de un producto físico** (una agenda de contabilidad): el cliente lo usa
+- **Dos de software y uno de un producto físico** (una agenda impresa del rubro): el cliente lo usa
   solo. Competencia adyacente, no por el mismo servicio.
-- **Un proveedor que ofrece el servicio, pero en otro país.** El piloto era de Estados Unidos.
+- **Un proveedor que ofrece el servicio, pero en otro país.** El piloto apuntaba a un solo país.
 - **Dos avisos con el título literal `{{product.name}}`:** la variable de la plantilla quedó sin
   reemplazar, o sea que el aviso está roto. jev contestó `no_se_entiende`. Una regex no puede ver
   eso.

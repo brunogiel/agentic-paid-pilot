@@ -50,6 +50,8 @@ Antes de auditar necesita:
 - Quality Score distribution (% del spend en QS 7+)
 - Keywords con 0 impressions / paused / dormant
 - Search terms recientes que deberían ser keywords y no lo son
+- **Con budgets chicos, gran parte del gasto queda opaco en "Otros términos"** (Google no desglosa los search terms de bajo volumen individual). No asumas que la lista de search terms visibles representa el gasto total: el porcentaje opaco es la primera cifra a reportar en este ítem.
+- **Los negativos no bloquean todo:** las variantes cercanas (close variants: singular/plural, orden de palabras) se cuelan pese a negativas ya cargadas. Revisá los search terms activos contra la lista de negativas; no des por hecho que «ya están puestas» alcanza.
 
 #### D. Audiences (Meta) o audience layering (Google)
 - Custom audiences configuradas, refresh cadence

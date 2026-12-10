@@ -11,6 +11,7 @@ Primer paso de un piloto nuevo: dejar el proyecto armado y el plan/status arranc
 ## Parámetros
 
 Vienen del kickoff del orquestador (si falta alguno, preguntar, no inventar):
+- **Pregunta cero: ¿quién contesta, el dueño del negocio o alguien que lo representa?** Con un socio operador, un gerente o una agencia de por medio, casi nunca habla el dueño. Si quien contesta lo representa, cada respuesta en la que duda se anota `(según {nombre}, a confirmar)` y va a una lista de preguntas para el dueño. Un dato de segunda mano no entra al backbone como firme.
 - `NEGOCIO` — nombre del proyecto/vertical (define la carpeta).
 - `MERCADO/GEO`, `IDIOMA(S)`, `BUDGET` (total + quién + gate inicial), `QUIÉN CIERRA`, `MODELO`, `DEADLINE`.
 

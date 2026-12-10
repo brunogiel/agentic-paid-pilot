@@ -14,6 +14,13 @@
 - **Verticales IN:** {{ }}.  **OUT:** {{ }} (se manejan por copy + prefiltro, no por exclusión de interés).
 - **Regla madre:** longtail. Barato y específico. Piloto cold de {{N}} días.
 
+## Lo que no se dice
+> En un rubro regulado (salud, legal, matriculados) el copy choca con la ética antes que con la plataforma. Esto lo confirma alguien del rubro, no se deduce.
+- **Límites del colegio o la matrícula:** {{qué prohíbe el código de ética: promesas de resultado, precios, testimonios de pacientes/clientes, antes y después}}. Si no se sabe, `[ABIERTO: preguntar al profesional]`.
+- **3 mensajes que no se dicen, por segmento:** {{límites legales, de marca o de gusto}}.
+- **Comparaciones:** se comparan opciones de servicio, nunca colegas con nombre.
+- **Testimonios y fotos de casos:** solo con consentimiento escrito. En salud, un testimonio es además dato sensible (ley de datos personales de tu país).
+
 ## Segmentos (nombres canónicos, NO renombrar)
 | # | Segmento | Ubicación / Idioma | Canal | Wedge primario |
 |---|---|---|---|---|

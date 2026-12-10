@@ -38,16 +38,19 @@ Checklist determinístico de todos los pre-requisitos técnicos, legales y opera
 - No hay errores de consola del navegador (F12 > Console, 0 errores rojos).
 - El form llena y envía correctamente (test con datos falsos).
 - La thank-you page aparece post-submit (o el mensaje de éxito en la misma página).
+- Con el webhook caído (URL rota a propósito o bloqueada en DevTools), el form **no** muestra éxito: muestra error y ofrece WhatsApp o teléfono (`componentes/captura-y-crm` § Invariantes). FAIL bloqueante.
 - El lead de test llega al CRM destino (Supabase / Notion / sheet / mail).
 - Los UTMs pasan del ad a la landing y de la landing al CRM (`?utm_source=test` → verificar en el CRM que el campo llegó).
 - El GCLID se captura en el form si aplica (pass `?gclid=test123`, verificar en el submit).
 - **Agent-readability:** `npx -y is-agentic@latest {dominio}` sobre cada dominio live (~20-25 s). Se anota el `score` y los checks `essential` que no pasaron. **No bloquea el encendido**: un score bajo no impide que el ad convierta, y este ítem existe para que el número quede registrado antes de tener tráfico encima, no para frenar el piloto. Lo que sí bloquea lo tira el Paso 4 por su propia vía — si el check de trust anchors falla porque `/privacy` no existe, el FAIL es legal, no de agent-readability.
 
 **Paso 2 [DET] — Tracking.** Por plataforma activa:
+- **Prueba automática de eventos:** `uv run -q --no-project --with playwright==1.62.0 python -I ../scripts/probar_eventos.py {url}` (en rubro sensible, con `--sensible rutas-meta.txt`). Tiene que dar OK en cada contacto: un solo `lead` por acción, ni cero ni dos. Reemplaza la mirada a mano del evento en GTM preview, no la de Tag Assistant ni la de Test Events. Antecedente típico: un hero que cuenta 2 conversiones por cada captura real.
 - **Google Ads:** conversion action primaria configurada (category Lead, count One per click, include in Conversions = YES); tag disparando en GTM preview en la thank-you URL.
 - **Meta Pixel:** PageView disparando en todas las URLs de landing; Lead event disparando en la thank-you URL (o post-submit event); visible en Meta Test Events.
 - **GA4:** page_view en todas las landings; lead_submit (o equivalente) marcado como conversión; eventos visible en DebugView.
 - **CAPI (si aplica):** evento Lead llegando como "deduplicated" en Meta Test Events (Pixel + CAPI con mismo event_id).
+- **Rubro sensible (si aplica, ver `s3e` § rubro sensible):** en Meta Test Events llegan solo PageView y Lead/Contact, sin parámetros y solo desde URLs de la lista cerrada; Events Manager no muestra el aviso de «datos potencialmente infractores». FAIL bloqueante.
 
 **Paso 3 [DET] — Billing y cuentas.** Por plataforma activa:
 - Google Ads: la cuenta tiene método de pago activo; no hay alertas de suspensión; la campaña no está detenida por billing.
