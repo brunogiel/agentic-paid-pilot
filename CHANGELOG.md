@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.0 (2026-12-15)
+
+- **Componente nuevo: `grilla-redes`.** Quien ve un anuncio toca el nombre de la cuenta antes de
+  escribir, y un perfil vacío le saca la confianza que el anuncio acababa de ganar. El componente arma,
+  desde un JSON con textos, paleta, fuentes y foto opcional, la foto de perfil, de 3 a 9 placas
+  1080x1350 y la portada de Facebook 1702x630, en dos opciones (con cara y solo tipografía), más una
+  página que las muestra lado a lado como un perfil real, con el recorte 3:4 de la grilla y la portada
+  en computadora y en celular.
+- **Ocho tipos de placa** para lo que una marca nueva tiene que decir en la primera fila: apertura,
+  pasos, lista de lo que incluye, lo que pone el cliente, quién está detrás, cierre, frase y pregunta
+  frecuente.
+- **Un chequeo que frena antes de mostrar:** antes de cada render mide que ningún bloque de texto se
+  pise con otro ni se salga del margen del recorte. Cambiar un título por uno más largo es el error más
+  común, y sin el chequeo se ve recién en el celular.
+- **El texto va por código, nunca dentro de una imagen generada,** y cada texto sale de algo ya
+  publicado o aprobado.
+
 ## 1.8.0 (2026-12-09)
 
 - **Siete reglas nuevas, cada una donde corresponde en el flujo.** `s3e` suma el bloque de **rubro

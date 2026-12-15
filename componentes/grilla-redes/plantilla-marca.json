@@ -1,0 +1,76 @@
+{
+  "_ayuda": "Marca de ejemplo, inventada. Copiá este archivo a la carpeta del proyecto, cambiá los textos y corré: python3 componentes/grilla-redes/scripts/armar.py <tu-marca.json> --salida <carpeta>. Las claves que empiezan con _ son comentarios y el script las ignora.",
+
+  "nombre": "Huerta Clara",
+  "url": "huertaclara.com",
+  "handle": "@huertaclara",
+  "handle_verificado": false,
+  "_ayuda_bio": "Hasta 150 caracteres: el script frena si se pasa.",
+  "bio": "Clases de huerta en balcones y terrazas. Cosechá en tu casa aunque no tengas jardín. Primera clase de prueba sin cargo.",
+  "_ayuda_monograma": "Va en la foto de perfil y en la placa «quien» de la opción sin foto. El <i> sale en cursiva.",
+  "monograma": "H<i>C</i>",
+  "para_quien": "Para balcones y terrazas",
+
+  "_ayuda_recursos": "Carpeta con fuentes/ y fotos/, relativa a este JSON.",
+  "recursos": ".",
+  "fuentes": {
+    "titulo": {"familia": "Instrument Serif", "archivo": "InstrumentSerif-Regular.ttf", "italica": "InstrumentSerif-Italic.ttf", "peso": 400},
+    "texto": {"familia": "Inter", "archivo": "Inter.ttf"}
+  },
+
+  "_ayuda_paleta": "oscuro y claro son fondos y texto. acento: líneas y números. acento_fuerte: acento que se lee sobre claro (y fondo del cierre). acento_suave: acento que se lee sobre oscuro. texto2_*: texto secundario sobre cada fondo. Opcionales: linea_claro, linea_oscuro, fondo_foto.",
+  "paleta": {
+    "oscuro": "#1F2A1C", "claro": "#F6F4EC", "acento": "#8DA35B", "acento_fuerte": "#56692E",
+    "acento_suave": "#C9D99A", "texto2_claro": "#5B6152", "texto2_oscuro": "#B5BDA7",
+    "linea_oscuro": "#36442F", "linea_claro": "#E2DFD2"
+  },
+
+  "_ayuda_foto": "Opcional. Sin «foto» sale solo la opción sin foto. Con foto salen dos opciones para elegir. placa/circulo/portada: ancho de la imagen y corrimiento en px (se ajustan mirando el resultado). perfil: caja de recorte [izq, arriba, der, abajo] sobre la foto original, cuadrada.",
+  "_foto_ejemplo": {
+    "archivo": "cara.jpg",
+    "placa": {"ancho": 760, "izq": 160, "arriba": -120},
+    "circulo": {"ancho": 640, "izq": -70, "arriba": -120},
+    "portada": {"ancho": 700, "izq": 960, "arriba": -60},
+    "perfil": [190, 150, 790, 750]
+  },
+
+  "opciones": {
+    "titulo_pagina": "Instagram de Huerta Clara",
+    "lead": "Así se ve el perfil, con el recorte 3:4 de la grilla. Nada está publicado."
+  },
+  "textos": {
+    "que_no_dice": "Sin promesas de cosecha ni precios."
+  },
+
+  "_ayuda_portada": "Opcional: portada de Facebook 1702x630. El texto queda entre el 16% y el 84% del ancho.",
+  "portada": {
+    "titulo": "Tu huerta, <i>en el balcón.</i>",
+    "linea": "Clases en grupos chicos. Primera clase sin cargo.",
+    "firma": "Huerta Clara, desde 2019"
+  },
+
+  "_ayuda_placas": "Entre 3 y 9 placas, en el orden en que se ven (la 1 arriba a la izquierda, fijada). Tipos: apertura, pasos-numerados, lista, pasos, quien, cierre, frase, pregunta. En los títulos, <i>…</i> va en cursiva y en el color del acento. Cada placa acepta tam (tamaño del título) y top (dónde arranca) si el texto no entra.",
+  "placas": [
+    {"tipo": "apertura", "etiqueta": "Qué es",
+     "titulo": "Tu huerta, <i>aunque no tengas jardín.</i>",
+     "cuerpo": "Clases para armar y cuidar una huerta en un balcón, una terraza o una ventana."},
+    {"tipo": "pasos-numerados", "etiqueta": "Cómo funciona",
+     "titulo": "En tres clases, <i>ya cosechás.</i>",
+     "pasos": [["Armás", "Elegimos macetas, tierra y semillas para tu espacio."],
+               ["Plantás", "Siembra y trasplante, con lo que crece en tu estación."],
+               ["Cuidás", "Riego, plagas y cosecha, sin productos tóxicos."]]},
+    {"tipo": "frase", "sello": "Primera clase sin cargo",
+     "titulo": "Un balcón de dos metros <i>alcanza.</i>",
+     "cuerpo": "Lechuga, aromáticas y tomates cherry, en macetas."},
+    {"tipo": "pregunta", "etiqueta": "Preguntas",
+     "titulo": "¿Necesito mucho sol?",
+     "cuerpo": "Con cuatro horas de sol directo alcanza para hojas y aromáticas. Si tenés menos, te decimos qué plantar."},
+    {"tipo": "quien", "etiqueta": "Quién enseña", "tam": 96,
+     "titulo": "Hola, somos <i>Huerta Clara.</i>",
+     "cuerpo": "Damos clases de huerta urbana desde 2019, en grupos de hasta ocho personas."},
+    {"tipo": "cierre", "etiqueta": "Cierre",
+     "titulo": "Probá una <i>clase.</i>",
+     "cuerpo": "La primera es sin cargo, para ver si es para vos.",
+     "boton": "Link en la bio"}
+  ]
+}
