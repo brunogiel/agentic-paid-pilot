@@ -11,6 +11,7 @@ Convierte el research en números: dado el spend, cuántos clientes entran y a q
 ## Parámetros
 - `NEGOCIO`, `BUDGET`, `MODELO` (cómo cobramos), `DEADLINE` (del kickoff).
 - Insumos de Etapa 1: CPC realista del kw research, benchmarks de paid de `1.research.md`, ticket/retention del research de mercado (para el LTV).
+- **Canal sin avisos** (mail en frío, uno a uno, red propia): la cadena arranca en contactos escritos en vez de clics, y el CAC suma tus horas, la herramienta y el dominio.
 
 ## Archivos / cosas que toca
 

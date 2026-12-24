@@ -1,3 +1,15 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Bases de prospectos: datos de terceros, nunca se suben
+datos-prospectos/
+lugares.csv
+lugares.jsonl*
+webs.jsonl*
+base-con-mail.csv*
+base-sin-mail.csv*
+envios.jsonl*
+exclusiones.txt
+busquedas-hechas.txt
+tanda.config.json

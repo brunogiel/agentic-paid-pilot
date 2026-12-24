@@ -49,7 +49,9 @@ si fueran la misma escala.
 
 **Paso 4 [LATENT] — Audiencias + benchmarks.** Volcar a `1.research.md` el targeting pagado (Google signals + Meta targeting, alimentado por la skill de sizing) y los benchmarks de paid del rubro (CPL, CR, close rate, CAC/LTV estimados con fuente).
 
-**Paso 5:** devolver el veredicto (AVANZAR/no + los 3 movimientos) al orquestador para el checkpoint.
+**Paso 4.5 [LATENT] — Canal.** Contestar las preguntas de [`reference/elegir-canal.md`](../reference/elegir-canal.md) con lo que dio el research y escribir en `1.research.md § Canal recomendado` un canal principal y uno de respaldo, con el porqué. Es una recomendación: decide el usuario.
+
+**Paso 5:** devolver el veredicto (AVANZAR/no + los 3 movimientos + el canal recomendado) al orquestador para el checkpoint.
 
 ## Output esperado
 

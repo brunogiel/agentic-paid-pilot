@@ -27,7 +27,7 @@ Convierte el piloto en un experimento falsable: qué creemos, cuánta plata arri
 
 **Paso 2 [LATENT] — Success metrics y kill criteria.** Umbrales duros ANTES de arrancar, numéricos, derivados del modelo de `modelar-funnel` (no a ojo): ≥N reuniones/semana, ≥N firmas al día 30, margen > $X, esfuerzo ~N hs/semana. Y los kill: CPL > X en semana 2, fit-rate < X%, booking rate < X%.
 
-**Paso 3 [LATENT] — Gate de budget.** Partir el budget en Etapa 1 (validación top-of-funnel, $gate, qué campañas se prenden, ~N días a dailies bajos) y Etapa 2 (el resto, recién con señal). Definir QUÉ libera el gate (tasas + costo por lead en rango) y qué lo corta.
+**Paso 3 [LATENT] — Gate de budget.** Partir el budget en Etapa 1 (validación top-of-funnel, $gate, qué campañas se prenden, ~N días a dailies bajos) y Etapa 2 (el resto, recién con señal). Definir QUÉ libera el gate (tasas + costo por lead en rango) y qué lo corta. Si el canal no usa avisos, el gate es un tope de contactos y de horas, y el kill se escribe sobre contactos sin respuesta.
 
 **Paso 4 [LATENT] — Premortem.** "El piloto falló al día 30, ¿por qué?": 4+ escenarios con señal temprana + cobertura (tabla del template).
 

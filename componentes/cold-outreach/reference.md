@@ -1,10 +1,45 @@
-# Reference: cold outreach (opción probada: transaccional general asumiendo el riesgo de ToS)
+# Receta: cold outreach
 
-> Repetimos la advertencia porque importa: esta receta asume que ya se leyó y decidió conscientemente la advertencia de ToS del SKILL.md. Si todavía no se decidió, no seguir de acá para abajo.
+> Antes de seguir, leé la advertencia y la tabla de proveedores del [SKILL.md](SKILL.md). Si todavía no decidiste por dónde mandar, no sigas.
 
-Basado en un piloto real (leadgen B2B a negocios locales por vertical). El pipeline queda descrito acá de forma genérica: mismo diseño, sin nombres de archivos ni datos del caso original.
+La lista, en los dos modos, se arma con [`base-de-prospectos`](../base-de-prospectos/reference.md).
 
-## Piezas del pipeline
+## Modo pocos por día (receta en prueba)
+
+Todavía no hay resultados de respuestas para mostrar. `tanda.py` **no manda nada**: decide a quién toca, arma el texto y anota. Mandás vos (o tu asistente, desde tu casilla).
+
+### Antes del primer mail
+
+1. Una casilla en un dominio separado del principal.
+2. SPF, DKIM y DMARC andando en ese dominio (ver `../lead-magnet-y-nurture/reference.md` §Email del dominio).
+3. Copiá [`scripts/tanda.config.example.json`](scripts/tanda.config.example.json) como `tanda.config.json` en la carpeta de datos. Completá link, línea de baja, días, horario, zona horaria y 2 o 3 textos.
+4. `python3 scripts/tanda.py --datos ~/datos-prospectos texto prueba` y mandátelo a vos. Mirá que no caiga en spam.
+5. Abrí el link y confirmá que tu analítica registra el `?r=`.
+6. Escribí el gate de cierre: cuántos contactos sin respuesta cierran la prueba (por ejemplo, 150).
+
+En los textos se pueden usar `{nombre}`, `{zona}`, `{categoria}`, `{ref}`, `{link}` y `{linea_baja}`. Los dos últimos tienen que estar.
+
+### Cada día
+
+1. Mirá la casilla: respuestas, bajas y rebotes.
+2. Anotalos: `tanda.py --datos ~/datos-prospectos marcar REF baja` (o `respuesta`, o `rebote`).
+3. `tanda.py --datos ~/datos-prospectos proximos` dice a quién toca hoy.
+4. Por cada uno: `texto REF`, mandalo, confirmá que figura en «Enviados» y recién ahí `enviado REF`.
+5. `estado` es el reporte: enviados, respuestas, bajas, rebotes, cuántos quedan y si hay freno. Guardalo o mandátelo en tres líneas.
+
+El script se niega si no es día u horario de envío, si ya salieron los del día, si hay 2 rebotes en los últimos 10, si esa persona ya recibió el mail o pidió la baja, o si al texto le falta el link, la línea de baja o le quedan llaves. No ve tu casilla: el freno sirve solo si anotás los rebotes.
+
+### Trampas
+
+- **Tus propias visitas y las de robots** (filtros de correo que abren links) ensucian los clics. Descartá las de `?r=prueba` y desconfiá de un clic a los segundos de mandar.
+- **No cuentes aperturas** si tu casilla no las da.
+- **Probá el link antes.** Un link roto quema contactos que no se recuperan.
+
+## Modo volumen
+
+El mismo diseño sirve con cualquier herramienta de envío que permita mail en frío.
+
+### Piezas del pipeline
 
 | Rol | Qué hace |
 |---|---|
@@ -17,32 +52,11 @@ Basado en un piloto real (leadgen B2B a negocios locales por vertical). El pipel
 | Config | Ramp, caps, umbrales del stop-loss, remitente, dirección postal |
 | Archivo centinela de pausa | Si existe, el enviador no manda nada. Crearlo frena, borrarlo prende |
 
-## Paso a paso
+## Paso a paso (volumen)
 
-### 1. Armar la lista
+### 1 y 2. Armar y enriquecer la lista
 
-Convierte el scrape crudo (de un actor de scraping de mapas u otra fuente) en filas listas para operar. Tres reglas de filtrado, verificadas en el piloto real:
-
-- **Allowlist de categoría → vertical.** Todo lo que no mapea a una categoría conocida se descarta; sin esto, un término de búsqueda amplio trae de vuelta categorías fuera de ICP (más de la mitad de los descartes reales fueron por esto).
-- **Deduplicación por dominio con lista de cadenas conocidas.** Un tope de sedes por dominio (ej. 2): si un dominio aparece en más filas que eso (multi-local), se descarta entero, más una lista explícita de cadenas conocidas del rubro. En el piloto real, un solo dominio de cadena metió más de un tercio de todas las filas scrapeadas.
-- **Prioridad de email cuando hay varios por negocio:** email personal (ej. gmail del dueño) > email con nombre de persona en el dominio propio > email genérico (`info@`, `contact@`). El gmail personal en un negocio chico suele ser quien decide, y no un buzón que nadie lee.
-
-Snippet ilustrativo de la lógica de prioridad:
-```python
-def prioridad_email(fila):
-    """Menor es mejor. Preferimos que parezca una persona, no un buzon generico."""
-    if es_personal(fila):
-        return 0          # gmail del dueño: suele ser quien decide
-    if not es_rol_generico(fila):
-        return 1          # nombre@sudominio.com
-    return 2              # info@ / contact@
-```
-
-### 2. Enriquecer emails faltantes
-
-Para las filas sin email pero con sitio web, entra a la home + hasta 3 rutas de contacto tipo `/contact`, `/about` y busca emails por regex + `mailto:`. Sin dependencia de ninguna API paga. Puntúa el email encontrado (email en el dominio propio > webmail público > el resto) y descarta ruido conocido (proveedores de web en el footer, direcciones tipo `noreply@`, extensiones de archivo).
-
-**Gotcha medido y verificado:** el enriquecimiento vía Instagram/LinkedIn/Facebook sin sesión logueada **no rinde: 0 de 15 casos probados**. Facebook bloquea el 100% sin sesión, Instagram sirve un shell vacío, LinkedIn devuelve HTML real pero sin el email. El único enriquecimiento que rinde es la web del propio negocio, con una tasa medida de **~22%** sobre los casos sin email directo del scraper.
+Se hace con [`base-de-prospectos`](../base-de-prospectos/reference.md): filtro por categoría, cadenas, mails desde la web propia, MX, un contacto por negocio, exclusiones y bajas.
 
 ### 3. Enviar
 
@@ -104,12 +118,6 @@ Un script orquestador corre los tres pasos en orden (sync → enviar → reporta
 ## Anti-spam, resumido (el detalle está en el SKILL.md como invariantes)
 
 Remitente separado del dominio que corre el nurture real. Un contacto por dominio. Texto plano, un link. Sin "free" ni palabras gatillo en el asunto. Lista verificada por sintaxis + MX antes de enviar. Dirección postal física en el cuerpo. Header List-Unsubscribe con `mailto:`. SPF/DKIM/DMARC del dominio de envío verificados ANTES del primer mail, y las respuestas cayendo en una casilla real que alguien mira (receta de email del dominio: `../lead-magnet-y-nurture/reference.md` §Email del dominio).
-
-## Economía del scraping
-
-El costo depende del actor de scraping elegido, no solo de la cantidad de contactos. En una corrida real, cambiar de un actor "todo en uno" (que además intenta enriquecer contactos) a un actor barato de solo-scraping + el enriquecimiento local (costo 0) bajó el costo por 1.000 contactos en un factor de aproximadamente 12x, a costa de que el proceso tarda más porque el enriquecimiento local pide de a pocos sitios con pausa entre requests al mismo dominio.
-
-Una fuente gratuita e ilimitada de datos de mapas (tipo OpenStreetMap/Overpass) sirve como fuente complementaria, no como reemplazo de la fuente principal (tipo Google Maps): en el piloto real dio unos cientos de negocios pero solo alrededor de un 13% con email directo, y el resto necesita el mismo enriquecimiento vía web. Útil para sumar volumen gratis mientras se espera un reset de cuota de la fuente principal, no para armar el volumen completo.
 
 ## Qué pasa con los que responden
 

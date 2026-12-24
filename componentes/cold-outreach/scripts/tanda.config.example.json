@@ -1,0 +1,23 @@
+{
+  "base": "base-con-mail.csv",
+  "tope_diario": 5,
+  "dias": ["lun", "mar", "mie", "jue", "vie"],
+  "hora_desde": 10,
+  "hora_hasta": 17,
+  "zona_horaria": "America/Argentina/Buenos_Aires",
+  "link": "https://tu-sitio.example/?r={ref}",
+  "linea_baja": "Si no querés recibir más mails míos, respondé «no» y listo.",
+  "freno_rebotes": {"cuantos": 2, "en_ultimos": 10},
+  "variantes": [
+    {
+      "id": "A",
+      "asunto": "Los vencimientos de {nombre}",
+      "cuerpo": "Hola:\n\nSoy {COMPLETAR: tu nombre}, de un estudio contable de la zona. Vi los datos de {nombre} en su web.\n\nArmamos una guía corta de vencimientos para comercios: {link}\n\n{linea_baja}\n\n{COMPLETAR: firma y dirección}"
+    },
+    {
+      "id": "B",
+      "asunto": "Una pregunta sobre {nombre}",
+      "cuerpo": "Hola:\n\nSoy {COMPLETAR: tu nombre}. ¿Quién lleva hoy los números de {nombre}?\n\nCuento cómo trabajamos acá: {link}\n\n{linea_baja}\n\n{COMPLETAR: firma y dirección}"
+    }
+  ]
+}

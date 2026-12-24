@@ -37,7 +37,7 @@ tengas una).
 ## Prerequisitos
 
 - `workspace/_backbone.md` cerrado y `2.plan-piloto.md` con la sección **Kill criteria y condiciones de relanzamiento** completa (viene de `s2b-disenar-experimento`, ver su patch). Sin kill criteria explícitos ANTES de prender, no arrancar esta etapa: volver a `s2b` primero.
-- `s3f-pre-launch-validation` en verde (tracking funcionando, campañas cargadas).
+- `s3f-pre-launch-validation` en verde (tracking funcionando, campañas cargadas). Si el canal no usa avisos: link, formulario y baja probados; las reglas de este archivo sobre gasto y campañas no aplican, y el reporte cuenta contactos, respuestas y horas.
 - Acceso a las fuentes de datos del gate (Meta Graph API / Google Ads / GA4 / CRM del negocio).
 
 ## Archivos / cosas que toca

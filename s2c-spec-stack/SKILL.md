@@ -24,7 +24,7 @@ Cierra QUÉ se va a construir antes de que arranque la Etapa 3 (copy, landings, 
 
 ## Flujo
 
-**Paso 1 [LATENT]: proponer arquitectura con el porqué.** Leer `2.plan-piloto.md` (tipo de decisión de compra, largo del ciclo, temperatura del tráfico esperado) y cruzarlo contra la tabla de `reference/arquitecturas-funnel.md`. Proponer UNA arquitectura (o una combinación explícita, ver §Regla de combinación del menú) con el porqué citando la columna "Cuándo conviene / Cuándo NO" para este negocio puntual. No dejar la elección implícita ni copiar la de un piloto anterior por default.
+**Paso 1 [LATENT]: proponer arquitectura con el porqué.** Leer `2.plan-piloto.md` (tipo de decisión de compra, largo del ciclo, temperatura del tráfico esperado) y cruzarlo contra la tabla de `reference/arquitecturas-funnel.md`. Proponer UNA arquitectura (o una combinación explícita, ver §Regla de combinación del menú) con el porqué citando la columna "Cuándo conviene / Cuándo NO" para este negocio puntual. No dejar la elección implícita ni copiar la de un piloto anterior por default. El canal ya viene elegido de `1.research.md`: si no usa avisos, el diagrama arranca en el mensaje, no en un anuncio, y entra `base-de-prospectos`.
 
 **Paso 2 [LATENT]: entrevista corta de decisiones.** Con la arquitectura acordada, recorrer los componentes que exige (según la tabla del menú) y para cada uno cerrar 3 cosas con el usuario: (a) qué componente va, (b) con qué proveedor (usando el menú de stack sugerido de cada `componentes/{X}/SKILL.md`), (c) qué queda pendiente. Regla dura: **lo que no se define en esta entrevista se marca `pendiente` con dueño y fecha en la tabla de Preguntas Abiertas del spec, nunca se deja implícito** para que alguien lo asuma más adelante.
 
