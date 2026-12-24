@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.10.0 (2026-12-24)
+
+- **El kit ahora recomienda por qué canal salir.** Al final del research, con 6 preguntas, propone un
+  canal principal y uno de respaldo entre Google, Meta, mail en frío, mensaje uno a uno y tus propios
+  contactos, con ejemplos y la tabla de qué cambia en cada paso. Vos decidís. Es un criterio de
+  recomendación: los canales se prueban. Ver `reference/elegir-canal.md`.
+- **Componente nuevo: `base-de-prospectos`.** Arma la lista de negocios a quienes escribirles, con el
+  mail que ellos publican y la página de donde salió; quien no publica mail queda con teléfono o
+  Instagram. Cuatro scripts sin paquetes que instalar: buscar en mapas (opcional y pago, con ensayo en
+  seco y tope de gasto), sacar mails de las webs, armar la base (categoría, cadenas, MX, repetidos,
+  clientes y bajas) y verificar una muestra contra la fuente.
+- **`cold-outreach` suma el modo pocos por día,** unos 5 desde una casilla propia en un dominio aparte,
+  con `scripts/tanda.py`: dice a quién toca, arma el texto, anota y frena con 2 rebotes en los últimos
+  10. No manda nada. Es una **receta en prueba**: todavía no hay resultados de respuestas.
+- **Tabla de reglas por proveedor de correo,** con el link a cada una (leídas en diciembre de 2026), y
+  una nota sobre las leyes de cada país.
+
 ## 1.9.0 (2026-12-15)
 
 - **Componente nuevo: `grilla-redes`.** Quien ve un anuncio toca el nombre de la cuenta antes de

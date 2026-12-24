@@ -2,7 +2,7 @@
 name: lanzar-piloto
 kind: orchestrator
 description: >-
-  Orquestador del playbook para validar un negocio/vertical nuevo con un piloto de adquisición pagada (research → landings → campañas Google+Meta → medir con gate de budget → operar → cerrar). Usar cuando el usuario diga "lancemos un piloto para X", "armemos el paid para inmobiliarias / dentistas / lo que sea", "playbook de campañas para X", "validemos un negocio nuevo con paid", "quiero probar [vertical] con campañas", "arranquemos un piloto de adquisición", "nuevo vertical para validar", "armemos las landings + campañas para X", "cómo venimos con el piloto de X", "cerremos el piloto de X". Es el conductor thin que encadena las child skills de las etapas 0→4; cada child skill también se puede invocar suelta. La Etapa 4 (operar gates + postmortem) es parte del playbook, no un anexo opcional: un piloto encendido sin gates operados y sin cierre formal no está terminado. NO es para operar campañas de un negocio ya validado y estable (eso es el kit de `roles/` suelto, que la Etapa 4 igual consume como herramienta).
+  Orquestador del playbook para validar un negocio/vertical nuevo con un piloto de adquisición pagada (research → elegir canal → landings → campañas o contactos → medir con gate → operar → cerrar). Usar cuando el usuario diga "lancemos un piloto para X", "armemos el paid para inmobiliarias / dentistas / lo que sea", "playbook de campañas para X", "validemos un negocio nuevo con paid", "quiero probar [vertical] con campañas", "arranquemos un piloto de adquisición", "nuevo vertical para validar", "armemos las landings + campañas para X", "cómo venimos con el piloto de X", "cerremos el piloto de X", "por qué canal salgo", "a quién le escribimos". Al final del research recomienda un canal principal y uno de respaldo (Google, Meta, mail en frío, mensaje uno a uno o la red propia). Es el conductor thin que encadena las child skills de las etapas 0→4; cada child skill también se puede invocar suelta. La Etapa 4 (operar gates + postmortem) es parte del playbook, no un anexo opcional: un piloto encendido sin gates operados y sin cierre formal no está terminado. NO es para operar campañas de un negocio ya validado y estable (eso es el kit de `roles/` suelto, que la Etapa 4 igual consume como herramienta).
 ---
 
 # Playbook: lanzar un piloto de adquisición pagada
@@ -79,7 +79,7 @@ Triggea con frases como: "tengo una idea para X", "quiero validar algo", "no sé
 | Etapa | Child skills | Output (archivo del proyecto) | Gate |
 |---|---|---|---|
 | **0 · Plan** | `s0-plan-piloto` | `0.plan.md` + scaffold `1/2/3` | objetivo + budget + quién cierra cerrados |
-| **1 · Research** | `s1a-research-mercado`, `s1b-kw-research-google`, `s1c-swipe-ads-competidores`, `s1d-sizing-audiencias-meta` | `1.research.md` + `workspace/research/` | checklist de mercado da AVANZAR |
+| **1 · Research** | `s1a-research-mercado`, `s1b-kw-research-google`, `s1c-swipe-ads-competidores`, `s1d-sizing-audiencias-meta` | `1.research.md` + `workspace/research/` | checklist de mercado da AVANZAR + canal principal y de respaldo elegidos |
 | **2 · Experimento** | `s2a-modelar-funnel`, `s2b-disenar-experimento`, `s2c-spec-stack` | `2.plan-piloto.md` + `workspace/_backbone.md` + spec de stack | LTV/CAC ≥ 1 en realista + gate de budget definido + **el spec de stack se aprueba antes de construir** |
 | **3 · Ejecución** | `s3a-copy-landings`, `s3b-build-landings`, `s3c-spec-campanias`, `s3d-creativos-ads`, `s3e-setup-tracking`, `s3f-pre-launch-validation` | `3.ejecucion-piloto.md` + `workspace/` | pre-launch validation en verde → encender Etapa 1 |
 | **4 · Operación y cierre** | `s4a-operar-gates`, `s4b-postmortem` | `workspace/operacion-gates.md` + `entregables/reportes-{cadencia}/` + `postmortem.md` | veredicto de gate (seguir/pivotar/matar) → si mata o valida del todo, cierre con checklist operativo en verde |
@@ -97,7 +97,9 @@ Triggea con frases como: "tengo una idea para X", "quiero validar algo", "no sé
 **Etapa 1 — Research** `[FANOUT]`
 1. Lanzar en paralelo (un `Agent` por skill, retorno JSON): `s1b-kw-research-google`, `s1c-swipe-ads-competidores`, `s1d-sizing-audiencias-meta`.
 2. Con esos insumos, correr `s1a-research-mercado` inline (checklist de viabilidad + competitive + síntesis "3 movimientos"). Escribe `1.research.md`.
-3. Checkpoint: presentar el veredicto del checklist (AVANZAR / no) + los 3 movimientos. Esperar OK.
+3. Checkpoint: presentar el veredicto del checklist (AVANZAR / no) + los 3 movimientos + **el canal recomendado**, uno principal y uno de respaldo, con el porqué ([`reference/elegir-canal.md`](reference/elegir-canal.md)). Decide el usuario. Esperar OK.
+
+**Si el canal no es de avisos** (mail en frío, mensaje uno a uno, red propia), las etapas siguientes se adaptan según la tabla de [`reference/elegir-canal.md`](reference/elegir-canal.md): no corren `s3c` ni `s3d`, el gate es un tope de contactos y de horas, y el CAC incluye horas y herramienta.
 
 **Clasificar en volumen (opcional).** Tres pasos de esta etapa terminan juzgando cientos de ítems
 de a uno: keywords del planner (`s1b` Paso 2), avisos del Ad Library (`s1c` Paso 2), negativas
@@ -149,16 +151,17 @@ s4a-operar-gates/          kill criteria + reporte periódico + comunicación pa
 s4b-postmortem/            postmortem canónico + revisión con lentes distintas + checklist de cierre + destilado
 ```
 
-16 child skills en total (el mapa de arriba). Aparte, `componentes/` guarda 8 piezas reusables de implementación de funnel que **no son etapas**: se consumen desde `s2c-spec-stack` (que decide cuáles usa este piloto) o sueltas, a pedido del usuario. Ver "Catálogo de componentes" abajo.
+16 child skills en total (el mapa de arriba). Aparte, `componentes/` guarda 9 piezas reusables de implementación de funnel que **no son etapas**: se consumen desde `s2c-spec-stack` (que decide cuáles usa este piloto) o sueltas, a pedido del usuario. Ver "Catálogo de componentes" abajo.
 
 ## Catálogo de componentes
 
-Además del pipeline de 5 etapas, el kit expone 8 piezas reusables en `componentes/` (no son etapas del pipeline: son bloques de implementación de funnel que un piloto puede necesitar o no, según su diseño):
+Además del pipeline de 5 etapas, el kit expone 9 piezas reusables en `componentes/` (no son etapas del pipeline: son bloques de implementación de funnel que un piloto puede necesitar o no, según su diseño):
 
 | Componente | Qué resuelve en 1 línea |
 |---|---|
 | `componentes/lead-magnet-y-nurture/` | Lead magnet (guía/PDF) entregado por mail + cadena de nurture automática vía ESP. |
-| `componentes/cold-outreach/` | Outreach frío por email a una lista propia, con ramp de volumen y stop-loss automático. |
+| `componentes/cold-outreach/` | Mail en frío: de a pocos por día (receta en prueba) o por volumen, con freno por rebotes. |
+| `componentes/base-de-prospectos/` | Lista de negocios a quienes escribirles, con el mail que publican o, si no, teléfono o Instagram. |
 | `componentes/ab-y-personalizacion/` | A/B testing de landings + personalización dinámica del hero por segmento/campaña. |
 | `componentes/captura-y-crm/` | Captura del lead (form/webhook) con validación server-side + alta en un CRM. |
 | `componentes/agendamiento/` | Booking de la llamada/reunión de venta, con webhook de vuelta al CRM. |
@@ -177,7 +180,7 @@ Nunca al revés: no se arranca eligiendo la herramienta (ej. "usemos tal ESP") s
 ### Modo explícito: definir todo primero, implementar por etapas
 
 Activar cuando el usuario quiere cerrar TODO el stack en una sola corrida, pero construir de a poco (por tiempo, por budget, o porque algunos componentes dependen de decisiones que todavía no están firmes):
-- `s2c-spec-stack` puede escribir el spec completo (los 8 componentes de `componentes/`, no solo los que se implementan ya) en una sola corrida.
+- `s2c-spec-stack` puede escribir el spec completo (los 9 componentes de `componentes/`, no solo los que se implementan ya) en una sola corrida.
 - Cada componente que el spec deja sin implementar todavía queda marcado explícito en el doc, ej. `[PENDIENTE: cold-outreach, se arma semana 3]`.
 - La implementación (Etapa 3 + componentes sueltos) sigue yendo etapa por etapa como siempre, tachando `[PENDIENTE]` a medida que se resuelve cada uno.
 

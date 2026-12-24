@@ -1,0 +1,23 @@
+{
+  "rubros": ["estudio contable", "contador"],
+  "zonas": ["Zona Centro, Ciudad Ejemplo", "Zona Norte, Ciudad Ejemplo"],
+  "categorias_ok": ["estudio contable", "contador", "contador público"],
+  "nombre_ok": "contab|contad",
+  "max_sedes_por_dominio": 2,
+  "hosts_sin_email": [
+    "instagram.com", "facebook.com", "fb.com", "wa.me", "api.whatsapp.com", "wa.link",
+    "youtube.com", "tiktok.com", "x.com", "twitter.com", "linkedin.com", "google.com",
+    "goo.gl", "g.page", "linktr.ee", "taplink.cc"
+  ],
+  "hosts_compartidos": ["sites.google.com", "business.site", "negocio.site", "wixsite.com", "webnode.es", "wordpress.com"],
+  "excluir_emails_dominio": [],
+  "pausa_segundos": 1.5,
+  "mapas": {
+    "actor": "apt_marble~google-maps-scraper",
+    "pais": "ar",
+    "idioma": "es",
+    "dominio_google": "google.com.ar",
+    "resultados_por_busqueda": 10,
+    "precio_por_lugar_usd": 0.00045
+  }
+}

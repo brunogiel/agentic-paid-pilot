@@ -2,7 +2,7 @@
 
 > **Sigue la metodología Lean Startup.** Construir, medir, aprender, con dinero real y un tope que corta cuando los números no dan. Cada etapa cierra con una decisión de matar o perseverar, tomada con un número adelante y no con una corazonada.
 
-¿Querés saber si Google, Meta u otros canales de publicidad digital te pueden traer clientes a un precio que cierre? Sea para explorar nuevas ideas de negocios o probar canales para negocios que ya están funcionando. Este kit le enseña a tu asistente de IA (ChatGPT, Claude, Cursor, Hermes, Openclaw, etc.) un método paso a paso para armar y correr un **piloto**: una prueba chica y controlada en Google y Meta, con un tope de inversión que corta a tiempo cuando el canal no da. Además, tiene un kit completo que te puede servir si ya estás operando canales digitales.
+¿Querés saber si Google, Meta u otros canales de publicidad digital te pueden traer clientes a un precio que cierre? Sea para explorar nuevas ideas de negocios o probar canales para negocios que ya están funcionando. Este kit le enseña a tu asistente de IA (ChatGPT, Claude, Cursor, Hermes, Openclaw, etc.) un método paso a paso para armar y correr un **piloto**: una prueba chica y controlada en un canal, con un tope que corta a tiempo cuando el canal no da. El canal puede ser Google, Meta, mail en frío, mensajes uno a uno o tus propios contactos: después del research te recomienda uno principal y uno de respaldo, y vos decidís. Además, tiene un kit completo que te puede servir si ya estás operando canales digitales.
 
 Son instrucciones que tu asistente de IA lee y sigue con vos: no hay nada que instalar.
 
@@ -13,9 +13,9 @@ Un piloto te dice si ese canal puede vender lo que vendés y a qué precio. Te d
 El método va en 5 etapas. En cada una tu asistente te muestra lo que hizo y te pide el OK antes de seguir (no dispara solo):
 
 1. **Plan.** Arranca el proyecto y define lo básico: qué vendés, a quién, cuánto dinero ponés.
-2. **Research.** Investiga el mercado: qué busca la gente en Google, qué anuncios corren tus competidores, qué tan grande es la audiencia. Al final te dice si vale la pena seguir o no.
+2. **Research.** Investiga el mercado: qué busca la gente en Google, qué anuncios corren tus competidores, qué tan grande es la audiencia. Al final te dice si vale la pena seguir o no, y por qué canal salir ([cómo elige](reference/elegir-canal.md)).
 3. **Experimento.** Arma los números (cuánto te cuesta conseguir un cliente contra cuánto vale ese cliente) y define el tope de inversión del piloto, incluido qué número lo mata, lo pausa o lo escala.
-4. **Ejecución.** Escribe los avisos, arma las páginas, configura las campañas y el seguimiento, y deja todo listo para prender.
+4. **Ejecución.** Escribe los avisos o los mensajes, arma las páginas, configura el seguimiento y deja todo listo para prender.
 5. **Operación y cierre.** Ya con las campañas prendidas: te arma el reporte periódico de "cómo venimos", te ayuda a decidir si seguís, pivotás o matás el gate cuando se acaba el presupuesto, y cuando el piloto termina te deja el postmortem + un checklist para apagar todo lo que quedó corriendo.
 
 ## Dónde se gana o se pierde el dinero
@@ -51,7 +51,8 @@ Antes de armar el gate de budget (etapa 2), el método arma un **spec de stack**
 | Componente | Qué resuelve |
 |---|---|
 | Lead magnet + nurture | Entregar una guía/PDF por mail y encadenar una serie automática de mails después. |
-| Cold outreach | Escribirle en frío a una lista propia por email, con volumen escalonado y freno automático si algo sale mal. |
+| Base de prospectos | Armar la lista de negocios a quienes escribirles, con el mail que ellos publican o, si no, teléfono o Instagram. |
+| Cold outreach | Mail en frío: de a pocos por día (receta en prueba) o por volumen, con freno si rebota. |
 | A/B + personalización | Probar variantes de una landing y personalizar el mensaje según de dónde viene el visitante. |
 | Captura + CRM | El formulario que junta el lead y lo da de alta en un CRM. |
 | Agendamiento | Que el prospecto reserve una llamada solo, sin ida y vuelta de mails. |
@@ -66,7 +67,7 @@ Cada componente sigue la misma lógica que el resto del kit: primero te explica 
 Solo **4 de los 16 pasos** existen únicamente para un piloto: el plan inicial, el diseño del experimento, la operación de gates y el postmortem. Todo lo demás te sigue sirviendo con las campañas ya andando:
 
 - **Los 6 roles de `roles/`** son de uso continuo. El auditor de cuentas y el analista de términos de búsqueda optimizan lo que ya corre. Lo mismo el rol de medición y el de textos de aviso.
-- **Los 8 componentes de `componentes/`** son piezas de funnel que se implementan una vez y quedan.
+- **Los 9 componentes de `componentes/`** son piezas de funnel que se implementan una vez y quedan.
 - **El research de keywords, los creativos y el tracking** se rehacen cada vez que abrís una campaña nueva, sea o no un piloto.
 
 El kit está escrito alrededor de un piloto porque es donde la improvisación sale más cara.
@@ -77,9 +78,9 @@ El kit está escrito alrededor de un piloto porque es donde la improvisación sa
 |---|---|
 | `SKILL.md` | el método principal, el que coordina todo |
 | `s0` a `s4b` | cada paso del método, uno por archivo (incluye `s2c`, el spec de stack) |
-| `componentes/` | las 8 piezas de implementación de funnel de la tabla de arriba, una carpeta por componente |
+| `componentes/` | las 9 piezas de implementación de funnel de la tabla de arriba, una carpeta por componente |
 | `roles/` | 6 "expertos" de publicidad (Google, Meta, textos de aviso, medición) que el método consulta cuando los necesita |
-| `reference/` | referencia compartida (infra y credenciales, arquitecturas de funnel, y el acelerador opcional de clasificación en volumen) |
+| `reference/` | referencia compartida (elegir canal, infra y credenciales, arquitecturas de funnel, y el acelerador opcional de clasificación en volumen) |
 | `scripts/` | motor **opcional** para clasificar en volumen (keywords, avisos, negativas) con un modelo de decisiones tipadas. Nada del método lo necesita: sin configurarlo, cada paso corre por su camino de siempre |
 | `templates/` | plantillas en blanco de los documentos que se van llenando (incluye `kickoff-prd-template.md`, para cuando el arranque es una corrida de muchos frentes en paralelo en vez de etapa por etapa) |
 | `ejemplo/` | una corrida de muestra (un negocio inventado), para ver cómo queda |
@@ -95,4 +96,4 @@ El kit está escrito alrededor de un piloto porque es donde la improvisación sa
 
 ## Para técnicos
 
-Kit de *skills* (formato `SKILL.md`) para asistentes de IA. Un orquestador *thin* + 16 *child skills*, una por sub-etapa (incluye `s2c-spec-stack`, el PRD del stack adaptado de BMAD), con doctrina thin-harness / fat-skills: el orquestador solo coordina y gatea, el trabajo vive en las child skills. Además, `componentes/` suma 8 piezas reusables de implementación de funnel (workers, no etapas), cada una con 3 niveles: first principles agnósticos de herramienta, menú de stack con trade-offs, y receta (`reference.md`) de la opción probada. Pasos marcados `[LATENT]` (razonamiento), `[DET]` (determinístico) y `[FANOUT]` (subagentes en paralelo). Scripts en `scripts/` (no embebidos), parámetros sin hardcodear, success metrics por skill. Pensado para Claude Code / Cursor, pero cualquier asistente que lea markdown sirve.
+Kit de *skills* (formato `SKILL.md`) para asistentes de IA. Un orquestador *thin* + 16 *child skills*, una por sub-etapa (incluye `s2c-spec-stack`, el PRD del stack adaptado de BMAD), con doctrina thin-harness / fat-skills: el orquestador solo coordina y gatea, el trabajo vive en las child skills. Además, `componentes/` suma 9 piezas reusables de implementación de funnel (workers, no etapas), cada una con 3 niveles: first principles agnósticos de herramienta, menú de stack con trade-offs, y receta (`reference.md`) de la opción probada. Pasos marcados `[LATENT]` (razonamiento), `[DET]` (determinístico) y `[FANOUT]` (subagentes en paralelo). Scripts en carpetas `scripts/` (no embebidos), parámetros sin hardcodear, success metrics por skill. Pensado para Claude Code / Cursor, pero cualquier asistente que lea markdown sirve.
