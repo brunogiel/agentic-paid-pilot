@@ -8,6 +8,8 @@ description: >-
 
 Convierte el research en números: dado el spend, cuántos clientes entran y a qué costo. Es el insumo duro del gate de la Etapa 2 (LTV/CAC ≥ 1 en realista o no hay piloto). (Reemplazá con tu propia corrida de referencia si ya modelaste un piloto antes.)
 
+🔴 **El modelo contesta «cuánto hay que invertir para llegar a la meta», no «a cuánto llego con esta plata».** La meta (N clientes) es el dato de entrada y el presupuesto es el resultado, por escenario y por canal. Lo que da un presupuesto ya fijado va como dato secundario. Y las tasas salen de **venderle al mismo tipo de comprador**: las campañas con que tu cliente vende lo suyo no son fuente para venderle a él.
+
 ## Parámetros
 - `NEGOCIO`, `BUDGET`, `MODELO` (cómo cobramos), `DEADLINE` (del kickoff).
 - Insumos de Etapa 1: CPC realista del kw research, benchmarks de paid de `1.research.md`, ticket/retention del research de mercado (para el LTV).
@@ -52,4 +54,5 @@ Convierte el research en números: dado el spend, cuántos clientes entran y a q
 
 - **No hay benchmark del rubro:** usar el rango del rubro más cercano y marcarlo; la tasa se valida en el piloto, no se presenta como dato.
 - **LTV/CAC < 1 en realista:** parar y avisar antes de seguir a `disenar-experimento`; o se cambia el modelo (ticket, geo, canal) o se descarta.
+- **Cambió el precio o la oferta después de modelar:** rehacer la cuenta antes de seguir. El modelo viejo ya no sirve, y con LTV/CAC < 1 se frena igual que la primera vez. Excepción: un piloto que busca aprender y no vender puede seguir con la cuenta en rojo, si eso queda dicho y aprobado.
 - **Cadena demasiado optimista:** el subtotal compuesto delata tasas infladas; sanity-checkear el click→firma compuesto contra benchmarks de punta a punta, no solo etapa por etapa.

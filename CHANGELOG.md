@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.11.0 (2026-12-28)
+
+- **La meta va antes que el presupuesto.** El kickoff arranca preguntando cuántos clientes, charlas o
+  formularios buscás y qué vas a decidir con eso. `s2a` calcula cuánta plata hace falta para llegar, en
+  vez de contestar a cuánto llegás con la que tenés. Ningún parámetro se completa con un supuesto.
+- **Un OK vale para una sola parada.** Aprobar el presupuesto no aprueba el plan, y aprobar el plan no
+  aprueba prender. Vale igual si el kit corre adentro de otro orquestador. La plata va por tramos.
+- **Si cambia el precio o la oferta, se rehace la cuenta** y se vuelve al checkpoint de la Etapa 2.
+- **`s3d` suma un paso antes de escribir los avisos:** tres preguntas (qué siente, qué piensa, qué
+  hace), el mensaje adentro de un objeto real, tres formatos terminados para elegir y recién ahí una
+  misma foto para cada público. Es una **receta en prueba**: gustó a quien decide, y todavía no hay
+  resultados de campaña.
+- **Corregida la zona libre en 9:16:** 14 % arriba, 35 % abajo y 6 % a los lados. Antes decía 18 % abajo,
+  que en reels queda tapado.
+
 ## 1.10.0 (2026-12-24)
 
 - **El kit ahora recomienda por qué canal salir.** Al final del research, con 6 preguntas, propone un

@@ -58,10 +58,13 @@ Antes de scaffoldear, cerrar con el usuario:
 | `NEGOCIO` | qué se vende y a quién | leadgen para un estudio contable local |
 | `MERCADO/GEO` | dónde, radio | ciudad + 25mi / país entero |
 | `IDIOMA(S)` | del copy y las landings | idioma primario + secundario |
-| `BUDGET` | total del piloto + quién lo pone + gate inicial | $2.000 (50/50) · gate $200 |
+| `META` | cuántos (formularios, charlas, clientes) y **qué se decide con eso** | cerrar 3 clientes, para decidir si el negocio se arma |
+| `BUDGET` | **sale de la meta** (`s2a`), no al revés. Acá: techo que se está dispuesto a poner, quién lo pone, gate inicial | $2.000 (50/50) · gate $200 |
 | `QUIÉN CIERRA` | quién atiende/cierra los leads | el partner que presta el servicio |
 | `MODELO` | cómo cobramos nosotros | finder's fee 1x retainer / % del cleanup |
 | `DEADLINE` | ventana del piloto | 30 días desde el encendido |
+
+**`META` se pregunta primero, y ningún parámetro se completa con un supuesto.** Un piloto real arrancó con un tope de plata que puso el agente, sin preguntar para qué: hubo que tirar el plan y rehacerlo. Si falta un dato, se le pregunta al usuario. Si el usuario no sabe cuánto poner, el presupuesto queda «sale de `s2a`» y no se inventa.
 
 ### Modo entrevista pre-kickoff (opcional)
 
@@ -92,6 +95,8 @@ Triggea con frases como: "tengo una idea para X", "quiero validar algo", "no sé
 3. Si tu sistema lleva un índice de proyectos, registrar ahí el nuevo `{NEGOCIO}/` para que no quede huérfano.
 4. Checkpoint: "armé el scaffold, revisá `0.plan.md`".
 
+**Un OK vale para una parada, no para las que siguen.** Aprobar el presupuesto no aprueba el plan, y aprobar el plan no aprueba prender. Si el playbook corre adentro de otro orquestador o con varios frentes en paralelo, las paradas son las mismas. La plata también va por tramos: prender cada tramo lleva su propio OK, con el número que lo frena escrito antes.
+
 **Modo alternativo — kickoff de ejecución multifrente (desatendido):** cuando lo que necesitás no es avanzar una etapa a la vez sino dejar TODO listo para encender de una sola corrida (waves de subagentes en paralelo, gate de verificación automático por frente, degradación explícita si algo se traba), el scaffold simple de arriba no alcanza. Usá `templates/kickoff-prd-template.md`: PRD con estado verificado vs asumido, invariantes numeradas, inventario de accesos con "qué pasa si falla", tabla de frentes con ejecutor/modelo/HITL, **la regla de propagación de pausas** (un frente pausado degrada a todo lo que depende de él, nunca ✅ en silencio) y los cuatro estados por frente (✅/⚠/⏸/⏳). Incluye dos guardas caras de incorporar siempre: ningún dato externo entra a un modelo de presupuesto sin fuente verificable + contra-verificación por un agente distinto, y ningún artefacto generado (PDF, export) se declara "basado en" una fuente sin probar la regeneración dentro de la misma corrida.
 
 **Etapa 1 — Research** `[FANOUT]`
@@ -115,6 +120,8 @@ nunca la confianza del modelo. Es experimental: ver [`reference/clasificar-con-j
 2. `s2b-disenar-experimento` → hipótesis, KPIs/success metrics, **gate de budget**, premortem, y el `_backbone.md` (contrato de invariantes). Escribe `2.plan-piloto.md`.
 3. `s2c-spec-stack` → PRD del stack de implementación: qué componentes de `componentes/` se usan y con qué opción de menú, qué queda para growth/vision. Estructura BMAD adaptada (Executive Summary → Classification → Success Criteria → Scope MVP/growth/vision → User Journeys → Requirements específicos → Functional Requirements → Non-Functional). Escribe `2.plan-piloto.md § Spec de stack`.
 4. Checkpoint: presentar LTV/CAC + el gate + las hipótesis + el spec de stack. **Gate: el spec de stack se aprueba antes de construir** (la Etapa 3 no arranca sin este OK). Esperar OK.
+
+**Si cambia el precio o la oferta, se vuelve acá,** aunque la Etapa 3 ya esté en marcha: se rehace la cuenta con `s2a` y se pasa otra vez por este checkpoint. Un descuento de lanzamiento a la mitad puede dar vuelta un LTV/CAC que cerraba.
 
 **Etapa 3 — Ejecución** (secuencial, con checkpoints)
 1. `s3a-copy-landings` → copy por landing/idioma → si hay más de un ángulo posible, invocar `copy-battle` para decidir el ganador antes de construir → checkpoint.
