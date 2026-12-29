@@ -1,0 +1,436 @@
+{
+  "piloto": "Estudio Contable Local",
+  "bajada": "Clientes PyME para un estudio contable de una ciudad.",
+  "ejemplo": true,
+  "hoy": "2027-03-23",
+  "actualizado": "2027-03-22",
+  "cadencia_dias": 7,
+  "resumen": {
+    "fuente": [
+      "0.plan.md",
+      "2.plan-piloto.md"
+    ],
+    "meta": {
+      "cuanto": 3,
+      "que": "clientes",
+      "fecha": "2027-04-30",
+      "llevamos": 1,
+      "dato_al": "2027-03-22",
+      "para_decidir": "si armamos el canal para todo el año"
+    },
+    "necesito": [
+      {
+        "que": "Aprobar el aviso nuevo con el precio a la vista",
+        "quien": "Lucía",
+        "desde": "2027-03-19",
+        "link": "#contenido"
+      },
+      {
+        "que": "Contestar en el día los formularios que entran",
+        "quien": "Lucía",
+        "desde": "2027-03-22",
+        "link": "#plan"
+      },
+      {
+        "que": "Elegir qué idea probamos en abril",
+        "quien": "Tomás y Lucía",
+        "desde": "2027-03-22",
+        "link": "#laboratorio"
+      }
+    ]
+  },
+  "plan": {
+    "fuente": [
+      "0.plan.md",
+      "2.plan-piloto.md",
+      "workspace/operacion-gates.md"
+    ],
+    "etapas": [
+      {
+        "n": 0,
+        "nombre": "Plan",
+        "estado": "hecho",
+        "puntos": [
+          {
+            "que": "Definir la meta y el presupuesto",
+            "responsable": "Tomás y Lucía",
+            "fecha": "2027-03-01",
+            "estado": "hecho"
+          },
+          {
+            "que": "Acordar quién atiende los contactos",
+            "responsable": "Lucía",
+            "fecha": "2027-03-02",
+            "estado": "hecho"
+          }
+        ]
+      },
+      {
+        "n": 1,
+        "nombre": "Research",
+        "estado": "hecho",
+        "puntos": [
+          {
+            "que": "Ver qué busca la gente y qué avisan otros",
+            "responsable": "Tomás",
+            "fecha": "2027-03-05",
+            "estado": "hecho"
+          },
+          {
+            "que": "Elegir canal: Google primero, Meta de respaldo",
+            "responsable": "Tomás y Lucía",
+            "fecha": "2027-03-06",
+            "estado": "hecho"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "nombre": "Experimento",
+        "estado": "hecho",
+        "puntos": [
+          {
+            "que": "Hacer la cuenta de costo por cliente",
+            "responsable": "Tomás",
+            "fecha": "2027-03-08",
+            "estado": "hecho"
+          },
+          {
+            "que": "Escribir qué número frena el piloto",
+            "responsable": "Tomás y Lucía",
+            "fecha": "2027-03-09",
+            "estado": "hecho"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "nombre": "Ejecución",
+        "estado": "hecho",
+        "puntos": [
+          {
+            "que": "Publicar la página con el precio de entrada",
+            "responsable": "Tomás",
+            "fecha": "2027-03-12",
+            "estado": "hecho"
+          },
+          {
+            "que": "Probar de punta a punta que el formulario llega",
+            "responsable": "Tomás",
+            "fecha": "2027-03-14",
+            "estado": "hecho"
+          },
+          {
+            "que": "Aviso en video",
+            "responsable": "Lucía",
+            "fecha": "2027-03-14",
+            "estado": "no_va"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "nombre": "Operación y cierre",
+        "estado": "en_curso",
+        "puntos": [
+          {
+            "que": "Prender Google y mirar la primera parada",
+            "responsable": "Tomás",
+            "fecha": "2027-03-15",
+            "estado": "hecho"
+          },
+          {
+            "que": "Sacar las búsquedas que no sirven",
+            "responsable": "Tomás",
+            "fecha": "2027-03-29",
+            "estado": "en_curso"
+          },
+          {
+            "que": "Prender el aviso nuevo",
+            "responsable": "Lucía",
+            "fecha": "2027-03-25",
+            "estado": "espera",
+            "espera_a": "Lucía"
+          },
+          {
+            "que": "Decidir si se prende Meta",
+            "responsable": "Tomás y Lucía",
+            "fecha": "2027-04-05",
+            "estado": "todavia_no"
+          },
+          {
+            "que": "Escribir el cierre con lo aprendido",
+            "responsable": "Tomás",
+            "fecha": "2027-05-07",
+            "estado": "todavia_no"
+          }
+        ]
+      }
+    ],
+    "gasto": {
+      "moneda": "USD",
+      "tope": 2000,
+      "va": 264,
+      "dato_al": "2027-03-22",
+      "paradas": [
+        {
+          "en": 200,
+          "que": "¿Entran formularios y a qué costo?",
+          "estado": "hecho"
+        },
+        {
+          "en": 800,
+          "que": "¿Se cierran clientes? Sin ninguno, se frena.",
+          "estado": "todavia_no"
+        },
+        {
+          "en": 2000,
+          "que": "Cierre: se compara el costo por cliente con lo que deja.",
+          "estado": "todavia_no"
+        }
+      ]
+    },
+    "decision": {
+      "metricas": [
+        {
+          "nombre": "Costo por formulario (USD)",
+          "valor": 17,
+          "dato_al": "2027-03-22",
+          "frenar": "más de 40",
+          "cambiar": "de 20 a 40",
+          "seguir": "menos de 20",
+          "donde": "seguir"
+        },
+        {
+          "nombre": "Formularios que piden charla (%)",
+          "valor": 18,
+          "dato_al": "2027-03-22",
+          "frenar": "menos de 10",
+          "cambiar": "de 10 a 25",
+          "seguir": "más de 25",
+          "donde": "cambiar"
+        },
+        {
+          "nombre": "Clientes al gastar USD 800",
+          "valor": null,
+          "frenar": "ninguno",
+          "cambiar": "uno",
+          "seguir": "dos o más",
+          "donde": null
+        }
+      ]
+    },
+    "pruebas": [
+      {
+        "cuando": "ahora",
+        "pregunta": "¿El precio a la vista trae mejores contactos?",
+        "como": "Dos avisos iguales, uno con precio y otro sin",
+        "decide": "Cuántos formularios piden charla",
+        "estado": "en_curso"
+      },
+      {
+        "cuando": "ahora",
+        "pregunta": "¿Prometer respuesta en 24 h atrae más?",
+        "como": "El mismo aviso con y sin la promesa",
+        "decide": "Toques sobre vistas",
+        "estado": "en_curso"
+      },
+      {
+        "cuando": "despues",
+        "pregunta": "¿Meta trae clientes o solo curiosos?",
+        "como": "Un tramo chico a dueños de PyMEs de la zona",
+        "decide": "Costo por charla",
+        "estado": "todavia_no"
+      }
+    ],
+    "detalle": [
+      {
+        "titulo": "Números del modelo",
+        "parrafos": [
+          "Supuestos de arranque, para comparar con lo que pase."
+        ],
+        "tabla": {
+          "columnas": [
+            "Dato",
+            "Supuesto",
+            "Hoy",
+            "De dónde sale"
+          ],
+          "filas": [
+            [
+              "Costo por formulario",
+              "USD 12",
+              "USD 17",
+              "Panel de avisos"
+            ],
+            [
+              "Formulario a cliente",
+              "20 %",
+              "sin dato",
+              "Supuesto conservador"
+            ],
+            [
+              "Costo por cliente",
+              "USD 60",
+              "sin dato",
+              "Cuenta"
+            ],
+            [
+              "Lo que deja un cliente",
+              "USD 900",
+              "sin dato",
+              "Abono por meses promedio"
+            ]
+          ]
+        }
+      },
+      {
+        "titulo": "A quién le hablamos",
+        "parrafos": [
+          "Dueños de PyMEs y monotributistas de la ciudad y hasta 25 km.",
+          "Quedan afuera los estudiantes de contabilidad y quien busca trabajo."
+        ]
+      },
+      {
+        "titulo": "Supuestos que pueden fallar",
+        "parrafos": [
+          "Que quien busca precio quiera cambiar de contador.",
+          "Que el estudio tenga lugar para atender tres clientes nuevos."
+        ]
+      }
+    ]
+  },
+  "contenido": {
+    "fuente": [
+      "3.ejecucion-piloto.md"
+    ],
+    "linea": "dos avisos, dos posteos, la página y un mail",
+    "piezas": [
+      {
+        "tipo": "aviso",
+        "titulo": "Precio a la vista",
+        "texto": "¿Cuánto cobra un contador? Mirá el precio de entrada antes de escribirnos.\nTe respondemos en 24 h.",
+        "estado": "espera",
+        "espera_a": "Lucía",
+        "imagen": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzE1Ij48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMxNSIgZmlsbD0iIzFkM2I1ZiIvPjxnIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj48dGV4dCB4PSI0MCIgeT0iMTMwIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iYm9sZCI+wr9DdcOhbnRvIGNvYnJhIHVuIGNvbnRhZG9yPzwvdGV4dD48dGV4dCB4PSI0MCIgeT0iMTgwIiBmb250LXNpemU9IjI0Ij5NaXLDoSBlbCBwcmVjaW8gYW50ZXMgZGUgZXNjcmliaXI8L3RleHQ+PC9nPjxyZWN0IHg9IjQwIiB5PSIyMjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iI2Y0YzU0MiIvPjx0ZXh0IHg9Ijc4IiB5PSIyNTMiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSIjMWQzYjVmIj5WZXIgcHJlY2lvczwvdGV4dD48L3N2Zz4=",
+        "alt": "Aviso azul: cuánto cobra un contador"
+      },
+      {
+        "tipo": "aviso",
+        "titulo": "Respuesta en 24 h",
+        "texto": "Contador para PyMEs. Consultá hoy y tenés respuesta mañana.",
+        "estado": "hecho"
+      },
+      {
+        "tipo": "posteo",
+        "titulo": "Tres señales de que estás atrasado",
+        "texto": "1. Juntás facturas en una caja.\n2. Te enterás de los vencimientos el mismo día.\n3. No sabés cuánto ganaste el mes pasado.",
+        "estado": "en_curso"
+      },
+      {
+        "tipo": "posteo",
+        "titulo": "Quién te atiende",
+        "texto": "Foto del equipo y cómo es la primera charla.",
+        "estado": "todavia_no"
+      },
+      {
+        "tipo": "pagina",
+        "titulo": "Página con precio de entrada",
+        "texto": "Título: Tu contabilidad al día, con el precio claro.\nFormulario corto: nombre, rubro y cómo preferís que te contactemos.",
+        "estado": "hecho"
+      },
+      {
+        "tipo": "mail",
+        "titulo": "Respuesta al formulario",
+        "texto": "Hola. Recibimos tu consulta. Mañana te proponemos dos horarios para una charla de 20 minutos, sin cargo.",
+        "estado": "hecho"
+      }
+    ]
+  },
+  "guia": {
+    "fuente": [
+      "2.plan-piloto.md",
+      "3.ejecucion-piloto.md"
+    ],
+    "usa": true,
+    "titulo": "Checklist: ordená tu PyME antes del cierre",
+    "estado": "en_curso",
+    "descripcion": "Dos páginas con lo que hay que tener a mano cada mes. Se entrega por mail a quien lo pide.",
+    "linea": "un checklist de dos páginas y tres mails",
+    "mails": [
+      {
+        "dia": 1,
+        "asunto": "Tu checklist",
+        "texto": "Acá está. Empezá por el punto 1: juntar las facturas del mes en un solo lugar.",
+        "estado": "hecho"
+      },
+      {
+        "dia": 3,
+        "asunto": "El error más común",
+        "texto": "Mezclar la plata de la casa con la del negocio. Te contamos cómo separarlas.",
+        "estado": "en_curso"
+      },
+      {
+        "dia": 7,
+        "asunto": "¿Lo vemos juntos?",
+        "texto": "Si querés, reservá una charla de 20 minutos. Si no, no te escribimos más por esto.",
+        "estado": "todavia_no"
+      }
+    ]
+  },
+  "competencia": {
+    "fuente": [
+      "1.research.md"
+    ],
+    "linea": "tres competidores y el lugar que está libre",
+    "aprendimos": [
+      {
+        "de": "Directorio de contadores",
+        "que_hacen": "Se lleva las búsquedas genéricas.",
+        "aprendimos": "No conviene pelear por «contador» a secas.",
+        "dato_al": "2027-03-05"
+      },
+      {
+        "de": "Estudio grande de la zona",
+        "que_hacen": "Avisa «asesoría integral», sin precio.",
+        "aprendimos": "Ese mensaje está gastado.",
+        "dato_al": "2027-03-05"
+      },
+      {
+        "de": "Estudio de precio bajo",
+        "que_hacen": "Muestra un precio y nada más.",
+        "aprendimos": "Fija el piso: el precio solo no alcanza.",
+        "dato_al": "2027-03-05"
+      }
+    ],
+    "distinto": [
+      "Respuesta en 24 h, por escrito.",
+      "Precio de entrada a la vista.",
+      "Hablarle a la PyME atrasada, no a todo el mundo."
+    ]
+  },
+  "laboratorio": {
+    "fuente": [
+      "1.research.md",
+      "2.plan-piloto.md"
+    ],
+    "linea": "tres ideas para que votes",
+    "ideas": [
+      {
+        "id": "calculadora",
+        "titulo": "Calculadora de abono",
+        "detalle": "La persona marca cuántas facturas hace por mes y ve un rango de precio."
+      },
+      {
+        "id": "camara",
+        "titulo": "Charla en la cámara de comercio",
+        "detalle": "Media hora sobre vencimientos, con inscripción en la puerta."
+      },
+      {
+        "id": "chat",
+        "titulo": "Botón de mensaje directo",
+        "detalle": "Además del formulario, un botón para escribir por chat."
+      }
+    ]
+  }
+}

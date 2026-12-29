@@ -1,0 +1,50 @@
+{
+  "piloto": "",
+  "bajada": "",
+  "actualizado": "",
+  "cadencia_dias": 7,
+  "resumen": {
+    "fuente": ["0.plan.md", "2.plan-piloto.md"],
+    "meta": {
+      "cuanto": null,
+      "que": "",
+      "fecha": "",
+      "para_decidir": "",
+      "llevamos": null,
+      "dato_al": ""
+    },
+    "necesito": []
+  },
+  "plan": {
+    "fuente": ["0.plan.md", "2.plan-piloto.md", "workspace/operacion-gates.md"],
+    "etapas": [
+      { "n": 0, "nombre": "Plan", "estado": "en_curso", "puntos": [] },
+      { "n": 1, "nombre": "Research", "estado": "todavia_no", "puntos": [] },
+      { "n": 2, "nombre": "Experimento", "estado": "todavia_no", "puntos": [] },
+      { "n": 3, "nombre": "Ejecución", "estado": "todavia_no", "puntos": [] },
+      { "n": 4, "nombre": "Operación y cierre", "estado": "todavia_no", "puntos": [] }
+    ],
+    "gasto": { "tope": null, "va": null, "moneda": "USD", "dato_al": "", "paradas": [] },
+    "decision": { "metricas": [] },
+    "pruebas": [],
+    "detalle": []
+  },
+  "contenido": {
+    "fuente": ["3.ejecucion-piloto.md"],
+    "piezas": []
+  },
+  "guia": {
+    "fuente": ["2.plan-piloto.md", "3.ejecucion-piloto.md"],
+    "usa": null,
+    "mails": []
+  },
+  "competencia": {
+    "fuente": ["1.research.md"],
+    "aprendimos": [],
+    "distinto": []
+  },
+  "laboratorio": {
+    "fuente": ["1.research.md", "2.plan-piloto.md"],
+    "ideas": []
+  }
+}

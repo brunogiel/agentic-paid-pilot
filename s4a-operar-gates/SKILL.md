@@ -47,6 +47,7 @@ tengas una).
 | `{NEGOCIO}/workspace/operacion-gates.md` | **Escribe** (desde `templates/4.operacion-gates.md`: tabla de gates, baseline, kill criteria, veredicto, log de reportes) |
 | `entregables/reportes-{cadencia}/{fecha}-como-venimos.md` | **Escribe** (un archivo por corrida, ANTES de tocar el draft) |
 | Draft de mail al partner | **Escribe** (nunca envía, deja el draft) |
+| `{NEGOCIO}/0.plan.md` y documento del piloto | **Actualiza** en cada lectura y al cerrar un gate |
 | `workspace/_backbone.md` | **Lee** (CTA, CRM destino, canales activos) |
 | `2.plan-piloto.md § Kill criteria` | **Lee** (qué mata/pausa/escala este gate) |
 | `roles/search-query-analyst.md` + `roles/campaign-auditor.md` | **Lee/invoca** como herramienta de optimización dentro del ciclo (negativos, auditoría de cuenta) |
@@ -75,6 +76,8 @@ tengas una).
 12. **Leads (captura) vs Agendas (cierre) van separados.** CPL = gasto ÷ leads capturados (señal de tope de embudo). CPA = gasto ÷ agendas (la métrica que decide el gate). Reportar los dos, pero el veredicto del gate lo da el CPA, no el CPL.
 
 Una regla más, que vale tanto como las 12: **el reporte es una vista, no la fuente.** Si el modelo de `s2a-modelar-funnel` tiene la hoja `TRACKER` (seguimiento diario real), los números viven ahí y el reporte los lee de esa hoja en vez de reconstruirlos en cada corrida. El `.md` de la semana archiva esa vista.
+
+**Después de cada lectura [DET]:** actualizar los estados en `0.plan.md`, pasar los números nuevos con su fecha al JSON del [documento del piloto](../reference/documento-piloto.md) (meta, gasto, seguimos o no) y rehacer la página. Lo mismo al decidir el gate (Paso 5).
 
 **Paso 3 [LATENT]: Comunicación con partners.** Formato que sostuvo múltiples intercambios sin fricción en un piloto real:
 - **4 baldes fijos**: tareas / decisiones tomadas / decisiones pendientes / preguntas para terceros, con IDs estables por ítem (T#, D#, P#, E#) y una tabla de ruteo (item → tipo → destino). El partner responde en bloque ("T1 a T17 ok, ajusto que...") en vez de tener que releer todo.
@@ -123,6 +126,7 @@ Al cerrar un gate (Paso 5 con veredicto seguir/pivotar/matar), appendear una ent
 ## Success metrics
 
 - 0 gates encendidos sin kill criteria explícitos acordados con el partner de antemano.
+- Después de cada lectura, el documento del piloto muestra los mismos números que el reporte, con su fecha.
 - El reporte periódico se emite en cada corrida programada, aun degradado (0 corridas abortadas por una fuente caída).
 - El veredicto de cierre de gate cita el CPA real y el n de agendas, sin generalizar el canal a partir de una sola ejecución.
 - Si hay una tarea programada, su prompt no contiene ni un solo valor operativo que pueda desincronizarse (monto, nombre de campaña, destinatario).
