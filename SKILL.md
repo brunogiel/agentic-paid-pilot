@@ -29,6 +29,8 @@ En cada parada (fin de etapa, o cuando el usuario pregunta "¿dónde estamos?"),
 > **⏭️ Qué sigue:** {próxima etapa / child skill}
 > **🙋 Qué necesito de vos:** {la decisión o input puntual que destraba seguir, o "nada, confirmá y sigo"}
 
+**Antes de emitirlo, poné al día el camino:** actualizá los estados en `0.plan.md` (etapas y puntos) y rehacé el [documento del piloto](reference/documento-piloto.md). Sin este paso el camino miente.
+
 Mantenerlo de 4 líneas. La idea es que el usuario mire ese bloque y sepa exactamente en qué punto del piloto está parado y qué decide ahora.
 
 ## Principios — qué palanca tiene impacto real
@@ -93,7 +95,7 @@ Triggea con frases como: "tengo una idea para X", "quiero validar algo", "no sé
 1. Reunir los parámetros de arriba con el usuario (preguntar lo que falte, no inventar).
 2. Invocar `s0-plan-piloto` → crea `{NEGOCIO}/` con `0.plan.md` + `1.research.md` + `2.plan-piloto.md` + `3.ejecucion-piloto.md` + `workspace/` desde `templates/`.
 3. Si tu sistema lleva un índice de proyectos, registrar ahí el nuevo `{NEGOCIO}/` para que no quede huérfano.
-4. Checkpoint: "armé el scaffold, revisá `0.plan.md`".
+4. Checkpoint: "armé el scaffold, revisá `0.plan.md`" y entregá el documento del piloto, que nace en `s0` ([cómo se entrega](reference/documento-piloto.md)).
 
 **Un OK vale para una parada, no para las que siguen.** Aprobar el presupuesto no aprueba el plan, y aprobar el plan no aprueba prender. Si el playbook corre adentro de otro orquestador o con varios frentes en paralelo, las paradas son las mismas. La plata también va por tramos: prender cada tramo lleva su propio OK, con el número que lo frena escrito antes.
 
@@ -135,7 +137,8 @@ nunca la confianza del modelo. Es experimental: ver [`reference/clasificar-con-j
 2. `s4a-operar-gates` → setup del ciclo del gate, reporte periódico "cómo venimos" (12 reglas destiladas de la operación de un piloto real), comunicación con partners, manejo de leads, y la decisión de gate al agotar presupuesto (seguir/pivotar/matar). Dentro de este paso, invoca `roles/search-query-analyst.md` (negativos/n-grams c/2-4 sem) y `roles/campaign-auditor.md` (auditoría c/4 sem) como herramientas de optimización, no como sub-etapas propias.
 3. Si el veredicto es **pivotar**: `s4a-operar-gates` Paso 6 opera el relanzamiento (A/B externo coherente, nunca split interno con los mismos ads) y el playbook vuelve a un gate nuevo (Paso 1 de esta etapa otra vez).
 4. Si el veredicto es **matar** o el piloto llegó a su fin natural (deadline, decisión de negocio): `s4b-postmortem` → postmortem canónico + revisión con lentes distintas + checklist de cierre operativo (pausar gasto, apagar bots, rotar credenciales, archivar) + destilado de aprendizajes a sus destinos (playbook / docs propios / memoria / próximo piloto).
-5. Checkpoint: presentar el veredicto del gate y, si corresponde, el postmortem. Esperar OK del usuario antes de dar el piloto por cerrado.
+5. En cada lectura de números y al cerrar: estados de `0.plan.md` al día y documento del piloto rehecho ([`reference/documento-piloto.md`](reference/documento-piloto.md)).
+6. Checkpoint: presentar el veredicto del gate y, si corresponde, el postmortem. Esperar OK del usuario antes de dar el piloto por cerrado.
 
 ## Child skills (mapa con paths)
 
@@ -232,6 +235,8 @@ Si la etapa tiene más de una child skill, `child_skills_corridas` lista todas. 
 
 - **Clasificar en volumen con jev (opcional, experimental):** [`reference/clasificar-con-jev.md`](reference/clasificar-con-jev.md) — acelerador de los pasos de research que juzgan cientos de ítems. Las 3 primitivas, cómo se escribe un pack de preguntas, la regla "el corte lo hace el código sobre dato duro", y el back-test medido. **No hace falta para usar el playbook.**
 
+- **El documento del piloto:** [`reference/documento-piloto.md`](reference/documento-piloto.md): la página donde el usuario y su socio ven el piloto y opinan.
+
 - **Corrida de referencia:** (reemplazá con tu propia corrida de referencia cuando tengas una) — un piloto ya completado end-to-end (incluidas las Etapas 0-4: research, ejecución, operación y cierre) sirve como el "cómo se hace en la práctica". Leerlo antes de arrancar uno nuevo.
 
 ## Archivos / cosas que toca
@@ -240,17 +245,19 @@ Si la etapa tiene más de una child skill, `child_skills_corridas` lista todas. 
 |---|---|
 | `{NEGOCIO}/` | Crea el scaffold (vía `s0-plan-piloto` + `templates/`) |
 | Índice de proyectos (si tu sistema lo tiene) | Edita: registra el nuevo proyecto para que no quede huérfano |
+| `{NEGOCIO}/documento-piloto.json` y `.html` | Crea (vía `s0-plan-piloto`) y rehace en cada parada con `scripts/armar_documento.py` |
 | `roles/*` | **Lee** (frameworks de paid media), no escribe |
 | `runs/{fecha}-{NEGOCIO}.json` | **Appendea** log de corrida por etapa (incluida Etapa 4) |
 
 ## Output esperado
 
-Un proyecto nuevo en `{NEGOCIO}/` con los docs de las etapas 0-3 poblados, el `workspace/` con los entregables de ejecución (landings + campañas + creativos + tracking), las campañas de la Etapa 1 armadas en pausa listas para encender tras el QA, y, una vez encendido, el ciclo de operación de gates corriendo (`workspace/operacion-gates.md` + reportes periódicos) hasta el cierre formal (`postmortem.md` + checklist de cierre operativo en verde).
+Un proyecto nuevo en `{NEGOCIO}/` con los docs de las etapas 0-3 poblados, el `workspace/` con los entregables de ejecución (landings + campañas + creativos + tracking), las campañas de la Etapa 1 armadas en pausa listas para encender tras el QA, y, una vez encendido, el ciclo de operación de gates corriendo (`workspace/operacion-gates.md` + reportes periódicos) hasta el cierre formal (`postmortem.md` + checklist de cierre operativo en verde). En todo momento, el documento del piloto (`documento-piloto.html`) muestra el estado de la última parada.
 
 ## Success metrics
 
 - Cada etapa se cerró con OK explícito del usuario antes de pasar a la siguiente (0 etapas saltadas).
 - El proyecto quedó registrado en el índice de proyectos (no huérfano).
+- En cada parada, `0.plan.md` y el documento del piloto dicen lo mismo y tienen la fecha del día.
 - Al encender, existe el gate de budget definido (con kill criteria explícitos, no solo un techo de presupuesto) y la pre-launch validation está en verde (tracking funcionando E2E).
 - Reuso real: ≥1 script o template del playbook se usó tal cual (parametrizado), sin reescribir desde cero.
 - Ningún gate se cerró sin veredicto explícito en `runs/`, y ningún piloto terminado quedó sin postmortem + checklist de cierre operativo.

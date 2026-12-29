@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0 (2026-12-29)
+
+- **El documento del piloto.** Una página con seis pestañas (Resumen, Plan, Contenido, Guía, Competencia y
+  Laboratorio) para que vos y tu socio vean el piloto entero y opinen. Arriba de todo, cómo venimos contra
+  la meta. El plan muestra las 5 etapas, el tope de gasto y qué número frena, cambia o sigue. En el
+  laboratorio se votan y comentan ideas, y las respuestas se copian para pasárselas al asistente.
+- **Se arma con un script** (`scripts/armar_documento.py`) a partir de un JSON: no publica si falta la meta,
+  si hay datos de contacto o claves. Anda con doble clic, en celular, en claro y oscuro.
+- **Los estados del plan se actualizan en cada parada.** `0.plan.md` suma las etapas 0 y 4 y una tabla de
+  puntos con responsable, fecha y estado. Ver `reference/documento-piloto.md`.
+
 ## 1.11.0 (2026-12-28)
 
 - **La meta va antes que el presupuesto.** El kickoff arranca preguntando cuántos clientes, charlas o

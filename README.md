@@ -18,6 +18,12 @@ El método va en 5 etapas. En cada una tu asistente te muestra lo que hizo y te 
 4. **Ejecución.** Escribe los avisos o los mensajes, arma las páginas, configura el seguimiento y deja todo listo para prender.
 5. **Operación y cierre.** Ya con las campañas prendidas: te arma el reporte periódico de "cómo venimos", te ayuda a decidir si seguís, pivotás o matás el gate cuando se acaba el presupuesto, y cuando el piloto termina te deja el postmortem + un checklist para apagar todo lo que quedó corriendo.
 
+## El documento del piloto
+
+Una sola página donde vos y tu socio ven todo el piloto y opinan: cómo venimos contra la meta, el plan con su tope de gasto, las piezas, la guía, la competencia y un laboratorio de ideas para votar. Sale de los documentos del proyecto y se abre con doble clic (o como artefacto privado, si tu asistente los tiene). Los votos quedan en tu navegador hasta que los copies y se los mandes a tu asistente. Para armarla hace falta Python 3. Probá con [el ejemplo](ejemplo/documento-piloto.html) (bajalo y abrilo); el detalle está en [`reference/documento-piloto.md`](reference/documento-piloto.md).
+
+<img src="ejemplo/documento-piloto.png" alt="Pestaña Resumen del documento del piloto, con un caso inventado" width="600">
+
 ## Dónde se gana o se pierde el dinero
 
 El orden de impacto de las decisiones de un piloto, de la que más pesa a la que menos:
@@ -80,8 +86,8 @@ El kit está escrito alrededor de un piloto porque es donde la improvisación sa
 | `s0` a `s4b` | cada paso del método, uno por archivo (incluye `s2c`, el spec de stack) |
 | `componentes/` | las 9 piezas de implementación de funnel de la tabla de arriba, una carpeta por componente |
 | `roles/` | 6 "expertos" de publicidad (Google, Meta, textos de aviso, medición) que el método consulta cuando los necesita |
-| `reference/` | referencia compartida (elegir canal, infra y credenciales, arquitecturas de funnel, y el acelerador opcional de clasificación en volumen) |
-| `scripts/` | motor **opcional** para clasificar en volumen (keywords, avisos, negativas) con un modelo de decisiones tipadas. Nada del método lo necesita: sin configurarlo, cada paso corre por su camino de siempre |
+| `reference/` | referencia compartida (el documento del piloto, elegir canal, infra y credenciales, arquitecturas de funnel, y el acelerador opcional de clasificación en volumen) |
+| `scripts/` | el que arma el documento del piloto, y un motor **opcional** para clasificar en volumen (keywords, avisos, negativas) con un modelo de decisiones tipadas. Sin configurar ese motor, cada paso corre por su camino de siempre |
 | `templates/` | plantillas en blanco de los documentos que se van llenando (incluye `kickoff-prd-template.md`, para cuando el arranque es una corrida de muchos frentes en paralelo en vez de etapa por etapa) |
 | `ejemplo/` | una corrida de muestra (un negocio inventado), para ver cómo queda |
 

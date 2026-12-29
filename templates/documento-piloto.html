@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documento del piloto</title>
+<meta name="claude:search" content="Documento de un piloto de adquisición en una página. Tiene seis pestañas: resumen, plan, contenido, guía, competencia y laboratorio. Muestra el avance hacia la meta, el camino por etapas y el tope de gasto, y deja votar ideas y comentarlas.">
+<style>
+:root{
+  --fondo:#f6f6f3; --caja:#ffffff; --texto:#1c1e21; --suave:#5b6069; --borde:#dcdcd5;
+  --acento:#1d5fbf; --acento-suave:#e5eefb;
+  --verde:#1f6b43; --verde-suave:#e2f2e9;
+  --ambar:#7a5200; --ambar-suave:#fbefd3;
+  --gris:#4d525a; --gris-suave:#ebebe6;
+  --rojo:#a82a1f; --rojo-suave:#fbe5e2;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fondo:#14161a; --caja:#1d2026; --texto:#eceef1; --suave:#a7adb8; --borde:#343943;
+    --acento:#8bb8ff; --acento-suave:#1f2f4a;
+    --verde:#8fd8ae; --verde-suave:#17362a;
+    --ambar:#f0c56a; --ambar-suave:#3b2f12;
+    --gris:#c3c8d0; --gris-suave:#2b2f37;
+    --rojo:#ff9d92; --rojo-suave:#47201d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --fondo:#14161a; --caja:#1d2026; --texto:#eceef1; --suave:#a7adb8; --borde:#343943;
+  --acento:#8bb8ff; --acento-suave:#1f2f4a;
+  --verde:#8fd8ae; --verde-suave:#17362a;
+  --ambar:#f0c56a; --ambar-suave:#3b2f12;
+  --gris:#c3c8d0; --gris-suave:#2b2f37;
+  --rojo:#ff9d92; --rojo-suave:#47201d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+.ancho{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:20px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}
+h2{font-size:1.15rem;line-height:1.3;margin:0 0 10px}
+h3{font-size:1rem;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 8px}
+p:last-child{margin-bottom:0}
+.suave{color:var(--suave)}
+.chica{font-size:.875rem}
+a{color:var(--acento);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:var(--fondo);border-bottom:1px solid var(--borde);margin-top:12px}
+[role="tablist"]{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-top:6px;padding-bottom:6px}
+[role="tab"]{font:inherit;font-size:.9rem;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--suave);padding:8px 2px;min-height:40px;cursor:pointer;border-radius:6px 6px 0 0}
+[role="tab"][aria-selected="true"]{color:var(--texto);border-bottom-color:var(--acento);background:var(--acento-suave)}
+[role="tab"].vacia{opacity:.55;font-weight:400}
+main{padding-top:16px;padding-bottom:48px}
+.caja{background:var(--caja);border:1px solid var(--borde);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.aviso{border:1px solid var(--borde);border-radius:10px;padding:10px 14px;margin:12px 0 0;background:var(--gris-suave);font-size:.9rem}
+.aviso.atencion{background:var(--ambar-suave);color:var(--ambar);border-color:var(--ambar)}
+.grande{font-size:1.45rem;font-weight:700;line-height:1.25}
+.barra{height:14px;border-radius:8px;background:var(--gris-suave);border:1px solid var(--borde);overflow:hidden;margin:10px 0 6px}
+.barra>span{display:block;height:100%;background:var(--acento)}
+ul.lista{list-style:none;padding:0;margin:0}
+ul.lista>li{padding:10px 0;border-top:1px solid var(--borde)}
+ul.lista>li:first-child{border-top:0;padding-top:0}
+ul.lista>li:last-child{padding-bottom:0}
+.fila{display:flex;gap:6px 10px;align-items:flex-start;justify-content:space-between}
+.fila>div{flex:1;min-width:0}
+.fila>.estado{flex:none;max-width:45%}
+.estado{display:inline-block;font-size:.8rem;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;background:var(--gris-suave);color:var(--gris);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.estado.hecho{background:var(--verde-suave);color:var(--verde)}
+.estado.en_curso{background:var(--acento-suave);color:var(--acento)}
+.estado.espera{background:var(--ambar-suave);color:var(--ambar);white-space:normal}
+details{min-width:0}
+summary{cursor:pointer;padding:8px 0;min-height:40px}
+/* La línea del camino: un paso por etapa, con la actual marcada */
+.linea{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 14px;padding:0}
+.linea li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:22px 38px auto;justify-items:center;text-align:center;font-size:.8rem;line-height:1.25;color:var(--suave)}
+.linea li+li::before{content:"";position:absolute;top:39px;left:-50%;width:100%;height:4px;background:var(--borde)}
+.linea li.llego::before{background:var(--verde)}
+.linea .aqui{font-weight:700;color:var(--texto);white-space:nowrap}
+.linea .punto{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--borde);background:var(--caja);font-size:1rem;font-weight:700}
+.linea .hecho .punto{background:var(--verde-suave);border-color:var(--verde);color:var(--verde)}
+.linea .en_curso .punto{background:var(--acento-suave);border-color:var(--acento);color:var(--acento)}
+.linea .espera .punto{background:var(--ambar-suave);border-color:var(--ambar);color:var(--ambar);border-style:dashed}
+.linea .paso{padding:6px 2px 0;max-width:100%;overflow-wrap:break-word}
+.linea li[aria-current] .paso{color:var(--texto);font-weight:700}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.etapa{border-top:1px solid var(--borde)}
+.etapa:first-of-type{border-top:0}
+.etapa summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;list-style:none}
+.etapa summary::-webkit-details-marker{display:none}
+.etapa summary .nombre::before{content:"▸ ";color:var(--suave)}
+.etapa[open] summary .nombre::before{content:"▾ "}
+.etapa .puntos{padding:0 0 10px 16px}
+.franja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.tramo{border-radius:8px;padding:8px;font-size:.85rem;border:2px solid transparent;background:var(--gris-suave)}
+.tramo b{display:block}
+.tramo.frenar{background:var(--rojo-suave)}
+.tramo.frenar b{color:var(--rojo)}
+.tramo.cambiar{background:var(--ambar-suave)}
+.tramo.seguir{background:var(--verde-suave)}
+.tramo.aca{border-color:var(--texto)}
+.marca{display:block;margin-top:6px;font-weight:700}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tarjetas+h3{margin-top:14px}
+.tarjeta{border:1px solid var(--borde);border-radius:10px;padding:12px;min-width:0}
+.pre{white-space:pre-line}
+img{display:block;max-width:100%;height:auto;border-radius:8px;margin:8px 0;border:1px solid var(--borde)}
+.tabla{overflow-x:auto;border:1px solid var(--borde);border-radius:8px;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.875rem;overflow-wrap:normal}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--borde)}
+th{border-top:0;color:var(--suave)}
+button.boton{font:inherit;font-size:.9rem;font-weight:600;background:var(--caja);color:var(--texto);border:1px solid var(--borde);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.boton[aria-pressed="true"]{background:var(--acento-suave);border-color:var(--acento);color:var(--acento)}
+button.principal{background:var(--acento);border-color:var(--acento);color:var(--caja)}
+.votos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+textarea{font:inherit;width:100%;max-width:100%;min-height:72px;padding:8px;border-radius:8px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);resize:vertical}
+label{display:block;font-size:.875rem;color:var(--suave);margin-bottom:2px}
+.indice li a{font-weight:700}
+summary .estado{vertical-align:middle}
+[hidden]{display:none !important}
+@media (max-width:560px){
+  .linea{margin-inline:-8px}
+  .linea li{font-size:.66rem}
+  .linea .paso{padding-inline:0;hyphens:auto;-webkit-hyphens:auto}
+  .linea li:first-child .aqui{justify-self:start}
+  .linea li:last-child .aqui{justify-self:end}
+  .linea .aqui{font-size:.75rem}
+  [role="tablist"]{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:1.35rem}
+  .caja{padding:14px}
+  .franja{gap:3px}
+  .tramo{padding:6px;font-size:.8rem}
+  .fila{flex-direction:column;align-items:stretch}
+  .fila>.estado{align-self:flex-start;max-width:100%}
+  .etapa summary .estado{white-space:normal;max-width:8.5em}
+}
+@media (prefers-reduced-motion:no-preference){
+  .barra>span{transition:width .4s ease}
+  [role="tab"]{transition:background-color .15s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<header class="ancho" id="cabeza"></header>
+<nav aria-label="Secciones del documento"><div class="ancho" role="tablist" id="pestanas"></div></nav>
+<main class="ancho" id="paneles"></main>
+<noscript><p class="ancho">Este documento necesita JavaScript para mostrarse.</p></noscript>
+<script id="datos" type="application/json">{}</script>
+<script>
+(function () {
+  "use strict";
+
+  var D = {};
+  try { D = JSON.parse(document.getElementById("datos").textContent) || {}; } catch (e) { D = {}; }
+
+  var ESTADOS = {
+    hecho: ["✓", "Hecho"], en_curso: ["▶", "En curso"], espera: ["✋", "Espera a"],
+    todavia_no: ["○", "Todavía no"], no_va: ["✕", "No va"]
+  };
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  var PESTANAS = [
+    { id: "resumen", nombre: "Resumen", etapa: 0 },
+    { id: "plan", nombre: "Plan", etapa: 0, linea: "el camino completo, el tope de gasto y qué probamos" },
+    { id: "contenido", nombre: "Contenido", etapa: 3, linea: "avisos, posteos, página y mails, con su estado" },
+    { id: "guia", nombre: "Guía", etapa: 3, linea: "el material gratis que se entrega a cambio del contacto y sus mails" },
+    { id: "competencia", nombre: "Competencia", etapa: 1, linea: "qué aprendimos de los demás y qué hacemos distinto" },
+    { id: "laboratorio", nombre: "Laboratorio", etapa: 2, linea: "ideas para probar, para que votes y comentes" }
+  ];
+
+  /* ---------- utilidades ---------- */
+
+  function el(etiqueta, atributos, hijos) {
+    var n = document.createElement(etiqueta);
+    Object.keys(atributos || {}).forEach(function (a) {
+      if (atributos[a] === null || atributos[a] === undefined || atributos[a] === false) return;
+      if (a === "texto") n.textContent = String(atributos[a]);
+      else n.setAttribute(a, atributos[a] === true ? "" : atributos[a]);
+    });
+    (hijos || []).forEach(function (h) {
+      if (h === null || h === undefined || h === false) return;
+      n.appendChild(typeof h === "string" ? document.createTextNode(h) : h);
+    });
+    return n;
+  }
+  function lista(x) { return Array.isArray(x) ? x : []; }
+  function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
+  function hay(x) { return x !== null && x !== undefined && x !== ""; }
+  function dato(x) { return hay(x) ? String(x) : "sin dato"; }
+  function num(x) { return typeof x === "number" && isFinite(x) ? x.toLocaleString("es-AR") : dato(x); }
+  function plata(x, moneda) { return hay(x) ? (moneda ? moneda + " " : "") + num(x) : "sin dato"; }
+
+  function aFecha(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function fecha(s) {
+    var f = aFecha(s);
+    if (!f) return dato(s);
+    return f.getDate() + " " + MESES[f.getMonth()] + (f.getFullYear() !== HOY.getFullYear() ? " " + f.getFullYear() : "");
+  }
+  function dias(desde, hasta) { return Math.round((hasta - desde) / 86400000); }
+  function plural(n, uno, muchos) { return n + "\u00a0" + (n === 1 ? uno : muchos); }
+
+  /* La fecha fija solo vale en documentos marcados como ejemplo. */
+  var HOY = (D.ejemplo && aFecha(D.hoy)) || new Date();
+  HOY = new Date(HOY.getFullYear(), HOY.getMonth(), HOY.getDate());
+
+  function linkSeguro(url) {
+    var u = String(url || "").trim();
+    return /^(https:|mailto:|#)/i.test(u) ? u : null;
+  }
+  function enlace(url, texto) {
+    var u = linkSeguro(url);
+    if (!u) return null;
+    var a = el("a", { href: u, texto: texto });
+    if (/^https:/i.test(u)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    return a;
+  }
+  function imagen(src, alt) {
+    var s = String(src || "").trim();
+    if (!/^(https:|data:image\/(png|jpeg|webp|gif|svg\+xml)[;,])/i.test(s)) return null;
+    return el("img", { src: s, alt: alt || "", loading: "lazy" });
+  }
+  function estado(e, quien) {
+    var def = ESTADOS[e];
+    if (!def) return el("span", { class: "estado", texto: "sin dato" });
+    var texto = def[0] + " " + def[1] + (e === "espera" ? " " + (quien || "sin dato") : "");
+    return el("span", { class: "estado " + e, texto: texto });
+  }
+  function caja(titulo, hijos) {
+    return el("section", { class: "caja" }, [titulo ? el("h2", { texto: titulo }) : null].concat(hijos));
+  }
+  function alDia(fechaDato) {
+    return el("span", { class: "suave chica", texto: hay(fechaDato) ? "Dato al " + fecha(fechaDato) : "Sin fecha del dato" });
+  }
+  function barra(va, tope, etiqueta) {
+    var pct = typeof va === "number" && tope > 0 ? Math.max(0, Math.min(100, va * 100 / tope)) : 0;
+    var relleno = el("span");
+    relleno.style.width = pct + "%";
+    var atr = { class: "barra", role: "img", "aria-label": etiqueta };
+    return el("div", atr, [relleno]);
+  }
+  function tabla(t, nombre) {
+    t = obj(t);
+    var cabeza = el("tr", {}, lista(t.columnas).map(function (c) { return el("th", { scope: "col", texto: dato(c) }); }));
+    var filas = lista(t.filas).map(function (f) {
+      return el("tr", {}, lista(f).map(function (c) { return el("td", { texto: dato(c) }); }));
+    });
+    return el("div", { class: "tabla", tabindex: "0", role: "region", "aria-label": "Tabla: " + (nombre || "detalle") },
+      [el("table", {}, [el("thead", {}, [cabeza]), el("tbody", {}, filas)])]);
+  }
+
+  /* ---------- bloques ---------- */
+
+  var resumen = obj(D.resumen), plan = obj(D.plan), contenido = obj(D.contenido),
+    guia = obj(D.guia), competencia = obj(D.competencia), laboratorio = obj(D.laboratorio),
+    cierre = obj(D.cierre);
+  var etapas = lista(plan.etapas);
+
+  var CON_DATOS = {
+    resumen: hay(obj(resumen.meta).cuanto),
+    plan: etapas.length > 0 || hay(obj(plan.gasto).tope) || lista(obj(plan.decision).metricas).length > 0 || lista(plan.pruebas).length > 0,
+    contenido: lista(contenido.piezas).length > 0,
+    guia: guia.usa === false || lista(guia.mails).length > 0 || hay(guia.titulo),
+    competencia: lista(competencia.aprendimos).length > 0 || lista(competencia.distinto).length > 0,
+    laboratorio: lista(laboratorio.ideas).length > 0
+  };
+
+  function puntos(e) {
+    if (!lista(e.puntos).length) return el("p", { class: "suave chica", texto: "Sin puntos cargados todavía." });
+    return el("ul", { class: "lista" }, lista(e.puntos).map(function (p) {
+      return el("li", {}, [el("div", { class: "fila" }, [
+        el("div", {}, [
+          el("div", { texto: dato(p.que) }),
+          el("div", { class: "suave chica", texto: "Responsable: " + dato(p.responsable) + " · Fecha: " + fecha(p.fecha) })
+        ]),
+        estado(p.estado, p.espera_a)
+      ])]);
+    }));
+  }
+
+  function actual() {
+    var i;
+    for (i = 0; i < etapas.length; i++) if (etapas[i].estado === "en_curso" || etapas[i].estado === "espera") return i;
+    for (i = 0; i < etapas.length; i++) if (etapas[i].estado !== "hecho" && etapas[i].estado !== "no_va") return i;
+    return -1;
+  }
+
+  function linea(aca) {
+    return el("ol", { class: "linea" }, etapas.map(function (e, i) {
+      var def = ESTADOS[e.estado];
+      var llego = i > 0 && lista(etapas.slice(0, i)).every(function (x) { return x.estado === "hecho" || x.estado === "no_va"; });
+      return el("li", { class: (def ? e.estado : "") + (llego ? " llego" : ""), "aria-current": i === aca ? "step" : null }, [
+        el("span", { class: "aqui", texto: i === aca ? "Estamos acá" : "" }),
+        el("span", { class: "punto", "aria-hidden": "true", texto: def ? def[0] : "?" }),
+        el("span", { class: "paso" }, [dato(e.nombre), el("span", { class: "oculto", texto: ": " + (def ? def[1] + (e.estado === "espera" ? " " + dato(e.espera_a) : "") : "sin dato") })])
+      ]);
+    }));
+  }
+
+  function camino(soloActual) {
+    var abierta = actual();
+    return caja("El camino", [linea(abierta)].concat(etapas.map(function (e, i) {
+      var cabeza = [el("span", { class: "nombre" }, [el("strong", { texto: "Etapa " + dato(e.n) + " · " + dato(e.nombre) })]), estado(e.estado, e.espera_a)];
+      return el("details", { class: "etapa", open: soloActual ? i === abierta : e.estado !== "hecho" && e.estado !== "no_va" },
+        [el("summary", {}, cabeza), el("div", { class: "puntos" }, [puntos(e)])]);
+    })));
+  }
+
+  function comoVenimos() {
+    var m = obj(resumen.meta);
+    var llevamos = typeof m.llevamos === "number" ? m.llevamos : null;
+    var frase = (llevamos === null ? "Sin dato" : num(llevamos)) + " de " + num(m.cuanto) + " " + dato(m.que);
+    var plazo = "";
+    var f = aFecha(m.fecha);
+    if (hay(cierre.resultado)) plazo = "piloto cerrado";
+    else if (f) {
+      var d = dias(HOY, f);
+      plazo = d > 1 ? "faltan " + plural(d, "día", "días") : d === 1 ? "falta 1\u00a0día" : d === 0 ? "la fecha es hoy" : "la fecha pasó hace " + plural(-d, "día", "días");
+    }
+    return caja("Cómo venimos", [
+      el("p", { class: "grande", texto: frase + (plazo ? " · " + plazo : "") }),
+      barra(llevamos, m.cuanto, frase),
+      el("p", { class: "suave chica", texto: "Meta: " + num(m.cuanto) + " " + dato(m.que) + " al " + fecha(m.fecha) + "." + (llevamos === null ? "" : hay(m.dato_al) ? " Dato al " + fecha(m.dato_al) + "." : " Sin fecha del dato.") }),
+      hay(m.para_decidir) ? el("p", { class: "chica", texto: "Con ese número decidimos: " + m.para_decidir }) : null
+    ]);
+  }
+
+  function necesito() {
+    var items = lista(resumen.necesito).slice(0, 3);
+    return caja("Qué necesito de vos", [items.length
+      ? el("ul", { class: "lista" }, items.map(function (n) {
+          var f = aFecha(n.desde), hace = "sin dato";
+          if (f) { var d = Math.max(0, dias(f, HOY)); hace = d === 0 ? "desde hoy" : "hace " + plural(d, "día", "días"); }
+          var link = enlace(n.link, "Ver");
+          return el("li", {}, [
+            el("div", {}, [el("strong", { texto: dato(n.que) })]),
+            el("div", { class: "suave chica" }, ["Con " + dato(n.quien) + " · " + (f ? "esperando " : "cuánto lleva: ") + hace, link ? " · " : null, link])
+          ]);
+        }))
+      : el("p", { class: "suave", texto: "Nada por ahora." })]);
+  }
+
+  function indice() {
+    return caja("Qué hay en cada pestaña", [el("ul", { class: "lista indice" }, PESTANAS.slice(1).map(function (p) {
+      var bloque = obj(D[p.id]);
+      var linea = CON_DATOS[p.id] ? (bloque.linea || p.linea) : "se completa en la etapa " + p.etapa;
+      return el("li", {}, [el("a", { href: "#" + p.id, texto: p.nombre }), ": " + linea]);
+    }))]);
+  }
+
+  function verResumen() {
+    var final = hay(cierre.resultado) ? caja("Resultado final", [
+      el("p", { class: "pre", texto: cierre.resultado }),
+      el("p", { class: "suave chica", texto: "Cerrado el " + fecha(cierre.fecha) })
+    ]) : null;
+    return [final, comoVenimos(), etapas.length ? camino(true) : null, hay(cierre.resultado) ? null : necesito(), indice()];
+  }
+
+  function gasto() {
+    var g = obj(plan.gasto);
+    if (!hay(g.tope) && !lista(g.paradas).length) return null;
+    var frase = "Van " + plata(g.va, g.moneda) + " de " + plata(g.tope, g.moneda);
+    return caja("Tope de gasto", [
+      el("p", { class: "grande", texto: frase }),
+      barra(g.va, g.tope, frase),
+      hay(g.va) ? el("p", {}, [alDia(g.dato_al)]) : null,
+      lista(g.paradas).length ? el("h3", { texto: "Paradas para mirar" }) : null,
+      el("ul", { class: "lista" }, lista(g.paradas).map(function (p) {
+        return el("li", {}, [el("div", { class: "fila" }, [
+          el("div", {}, [el("strong", { texto: "En " + plata(p.en, g.moneda) }), el("div", { class: "chica", texto: dato(p.que) })]),
+          estado(p.estado, p.espera_a)
+        ])]);
+      }))
+    ]);
+  }
+
+  function decision() {
+    var metricas = lista(obj(plan.decision).metricas);
+    if (!metricas.length) return null;
+    return caja("Seguimos o no", [el("ul", { class: "lista" }, metricas.map(function (m) {
+      var tramos = [["frenar", "Frenar"], ["cambiar", "Cambiar"], ["seguir", "Seguir"]].map(function (t) {
+        var aca = m.donde === t[0];
+        return el("div", { class: "tramo " + t[0] + (aca ? " aca" : "") },
+          [el("b", { texto: t[1] }), dato(m[t[0]]), aca ? el("span", { class: "marca", texto: "▲ Estamos acá" }) : null]);
+      });
+      return el("li", {}, [
+        el("h3", { texto: dato(m.nombre) }),
+        el("p", { class: "chica" }, ["Hoy: " + num(m.valor), hay(m.valor) ? " · " : null, hay(m.valor) ? alDia(m.dato_al) : null]),
+        el("div", { class: "franja" }, tramos),
+        m.donde ? null : el("p", { class: "suave chica", texto: "Dónde estamos: sin dato." })
+      ]);
+    }))]);
+  }
+
+  function pruebas() {
+    var todas = lista(plan.pruebas);
+    if (!todas.length) return null;
+    function grupo(cuando, titulo) {
+      var items = todas.filter(function (p) { return (p.cuando === "despues") === (cuando === "despues"); });
+      if (!items.length) return [];
+      return [el("h3", { texto: titulo }), el("div", { class: "tarjetas" }, items.map(function (p) {
+        return el("article", { class: "tarjeta" }, [
+          el("h3", { texto: dato(p.pregunta) }),
+          el("p", { class: "chica", texto: "Cómo: " + dato(p.como) }),
+          el("p", { class: "chica", texto: "Decidimos con: " + dato(p.decide) }),
+          p.estado ? estado(p.estado, p.espera_a) : null
+        ]);
+      }))];
+    }
+    return caja("Qué probamos", grupo("ahora", "Ahora").concat(grupo("despues", "Después")));
+  }
+
+  function detalle() {
+    var d = lista(plan.detalle);
+    if (!d.length) return null;
+    return caja("El detalle", d.map(function (x) {
+      return el("details", {}, [el("summary", {}, [el("strong", { texto: dato(x.titulo) })])]
+        .concat(lista(x.parrafos).map(function (p) { return el("p", { texto: p }); }))
+        .concat(x.tabla ? [tabla(x.tabla, x.titulo)] : []));
+    }));
+  }
+
+  function verPlan() {
+    return [etapas.length ? camino(false) : null, gasto(), decision(), pruebas(), detalle()];
+  }
+
+  var TIPOS = { aviso: "Avisos", posteo: "Posteos", pagina: "Página", mail: "Mails" };
+
+  function verContenido() {
+    var piezas = lista(contenido.piezas);
+    var tipos = Object.keys(TIPOS);
+    piezas.forEach(function (p) { if (tipos.indexOf(p.tipo) < 0) tipos.push(p.tipo); });
+    return tipos.map(function (t) {
+      var grupo = piezas.filter(function (p) { return p.tipo === t; });
+      if (!grupo.length) return null;
+      return caja(TIPOS[t] || "Otras piezas", [el("div", { class: "tarjetas" }, grupo.map(function (p) {
+        var link = enlace(p.link, "Abrir");
+        return el("article", { class: "tarjeta" }, [
+          estado(p.estado, p.espera_a),
+          el("h3", { texto: dato(p.titulo) }),
+          imagen(p.imagen, p.alt || p.titulo),
+          el("p", { class: "pre chica", texto: dato(p.texto) }),
+          link ? el("p", { class: "chica" }, [link]) : null
+        ]);
+      }))]);
+    });
+  }
+
+  function verGuia() {
+    if (guia.usa === false) return [caja(null, [el("p", { texto: "Este piloto no usa guía" + (guia.motivo ? ": " + guia.motivo : ".") })])];
+    var link = enlace(guia.link, "Ver el material");
+    var mails = lista(guia.mails);
+    return [
+      caja(guia.titulo || "La guía", [
+        guia.estado ? estado(guia.estado, guia.espera_a) : null,
+        el("p", { class: "pre", texto: dato(guia.descripcion) }),
+        link ? el("p", {}, [link]) : null
+      ]),
+      mails.length ? caja("Los mails", mails.map(function (m) {
+        return el("details", {}, [
+          el("summary", {}, [el("strong", { texto: "Día " + dato(m.dia) + ": " + dato(m.asunto) }), " ", m.estado ? estado(m.estado, m.espera_a) : null]),
+          el("p", { class: "pre chica", texto: dato(m.texto) })
+        ]);
+      })) : null
+    ];
+  }
+
+  function verCompetencia() {
+    var a = lista(competencia.aprendimos), d = lista(competencia.distinto);
+    return [
+      a.length ? caja("Qué aprendimos", [el("ul", { class: "lista" }, a.map(function (x) {
+        return el("li", {}, [
+          el("h3", { texto: dato(x.de) }),
+          el("p", { class: "chica", texto: "Qué hacen: " + dato(x.que_hacen) }),
+          el("p", { class: "chica", texto: "Qué aprendimos: " + dato(x.aprendimos) }),
+          x.dato_al ? alDia(x.dato_al) : null
+        ]);
+      }))]) : null,
+      d.length ? caja("Qué hacemos distinto", [el("ul", {}, d.map(function (x) { return el("li", { texto: x }); }))]) : null
+    ];
+  }
+
+  /* ---------- laboratorio ---------- */
+
+  var LLAVE = "documento-piloto:" + (D.piloto || "sin-nombre");
+  var respuestas = {}, sePuedeGuardar = true;
+  try {
+    window.localStorage.setItem(LLAVE + ":prueba", "1");
+    window.localStorage.removeItem(LLAVE + ":prueba");
+    respuestas = obj(JSON.parse(window.localStorage.getItem(LLAVE) || "{}"));
+  } catch (e) { sePuedeGuardar = false; }
+
+  function guardar() {
+    if (!sePuedeGuardar) return;
+    try { window.localStorage.setItem(LLAVE, JSON.stringify(respuestas)); } catch (e) { sePuedeGuardar = false; }
+  }
+
+  var VOTOS = ["Me gusta", "No", "Más adelante"];
+
+  function textoRespuestas() {
+    var lineas = [];
+    lista(laboratorio.ideas).forEach(function (i, n) {
+      var r = obj(respuestas[i.id || n]);
+      var comentario = String(r.comentario || "").trim();
+      if (!r.voto && !comentario) return;
+      lineas.push("- " + dato(i.titulo) + " [" + (i.id || n) + "]: " + (r.voto || "sin voto") + (comentario ? ". Comentario: " + comentario : ""));
+    });
+    if (!lineas.length) return "";
+    return "Mis respuestas al laboratorio de " + dato(D.piloto) + " (documento del " + fecha(D.actualizado) + "):\n" +
+      lineas.join("\n") + "\n\nSon opiniones, no aprobaciones.";
+  }
+
+  function copiar(salida, aviso) {
+    var texto = textoRespuestas();
+    if (!texto) {
+      salida.hidden = true;
+      aviso.textContent = "Todavía no votaste ni comentaste nada.";
+      return;
+    }
+    salida.hidden = false;
+    salida.value = texto;
+    function aMano() {
+      salida.focus();
+      salida.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      aviso.textContent = ok ? "Copiado. Ahora pegáselo al asistente." : "No pude copiarlo solo: copiá el texto del cuadro y pegáselo al asistente.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () { aviso.textContent = "Copiado. Ahora pegáselo al asistente."; }, aMano);
+    } else aMano();
+  }
+
+  function verLaboratorio() {
+    var ideas = lista(laboratorio.ideas);
+    var intro = el("div", { class: "aviso", style: "margin:0 0 14px" }, [
+      el("p", {}, [el("strong", { texto: "Nadie ve tus votos ni tus comentarios hasta que los mandes. " }),
+        "Votar o comentar no es aprobar."]),
+      el("p", { texto: sePuedeGuardar ? "Se guardan solo en este navegador." : "En este navegador no se pueden guardar: copiá tus respuestas antes de cerrar." })
+    ]);
+    var tarjetas = ideas.map(function (idea, n) {
+      var id = idea.id || n;
+      var r = respuestas[id] = obj(respuestas[id]);
+      var botones = VOTOS.map(function (v) {
+        var b = el("button", { type: "button", class: "boton", "aria-pressed": String(r.voto === v), texto: (r.voto === v ? "✓ " : "") + v });
+        b.addEventListener("click", function () {
+          r.voto = r.voto === v ? "" : v;
+          botones.forEach(function (o, k) {
+            var on = r.voto === VOTOS[k];
+            o.setAttribute("aria-pressed", String(on));
+            o.textContent = (on ? "✓ " : "") + VOTOS[k];
+          });
+          guardar();
+        });
+        return b;
+      });
+      var area = el("textarea", { id: "comentario-" + n });
+      area.value = r.comentario || "";
+      area.addEventListener("input", function () { r.comentario = area.value; guardar(); });
+      return el("section", { class: "caja" }, [
+        el("h2", { texto: dato(idea.titulo) }),
+        el("p", { class: "pre", texto: dato(idea.detalle) }),
+        el("div", { class: "votos", role: "group", "aria-label": "Tu voto: " + dato(idea.titulo) }, botones),
+        el("label", { for: "comentario-" + n, texto: "Tu comentario" }),
+        area
+      ]);
+    });
+    var aviso = el("p", { class: "chica", role: "status", "aria-live": "polite" });
+    var salida = el("textarea", { readonly: true, "aria-label": "Tus respuestas, para copiar", rows: "6" });
+    salida.hidden = true;
+    var boton = el("button", { type: "button", class: "boton principal", id: "copiar", texto: "Copiar mis respuestas" });
+    boton.addEventListener("click", function () { copiar(salida, aviso); });
+    return [intro].concat(tarjetas, [caja(null, [el("p", {}, [boton]), aviso, salida])]);
+  }
+
+  /* ---------- armado ---------- */
+
+  var VISTAS = { resumen: verResumen, plan: verPlan, contenido: verContenido, guia: verGuia, competencia: verCompetencia, laboratorio: verLaboratorio };
+
+  function cabeza() {
+    var c = document.getElementById("cabeza");
+    c.appendChild(el("h1", { texto: D.piloto || "Documento del piloto" }));
+    if (D.bajada) c.appendChild(el("p", { class: "suave", texto: D.bajada }));
+    c.appendChild(el("p", { class: "suave chica", texto: "Actualizado: " + fecha(D.actualizado) }));
+    if (D.ejemplo) c.appendChild(el("div", { class: "aviso", texto: "Ejemplo inventado: ningún dato es de un negocio real." }));
+    var f = aFecha(D.actualizado), cadencia = +D.cadencia_dias || 7;
+    if (f && !hay(cierre.resultado) && dias(f, HOY) > cadencia) {
+      c.appendChild(el("div", { class: "aviso atencion", role: "status", id: "vencido",
+        texto: "⚠ Esta página está desactualizada: la última actualización fue hace " + dias(f, HOY) + " días y se actualiza cada " + cadencia + "." }));
+    }
+    if (D.piloto) document.title = "Piloto " + D.piloto;
+  }
+
+  var botones = [], paneles = [];
+
+  function mostrar(id) {
+    var i = PESTANAS.map(function (p) { return p.id; }).indexOf(id);
+    if (i < 0) return false;
+    PESTANAS.forEach(function (p, k) {
+      botones[k].setAttribute("aria-selected", String(k === i));
+      botones[k].tabIndex = k === i ? 0 : -1;
+      paneles[k].hidden = k !== i;
+    });
+    return true;
+  }
+
+  function ir(id, subir) {
+    if (!mostrar(id)) return;
+    try { if (location.hash !== "#" + id) history.pushState(null, "", "#" + id); } catch (e) { /* sin historial */ }
+    if (subir) window.scrollTo(0, 0);
+  }
+
+  function armar() {
+    cabeza();
+    var barraPestanas = document.getElementById("pestanas"), main = document.getElementById("paneles");
+    PESTANAS.forEach(function (p, i) {
+      var vacia = !CON_DATOS[p.id];
+      var b = el("button", { type: "button", role: "tab", id: "tab-" + p.id, "aria-controls": "panel-" + p.id,
+        class: vacia ? "vacia" : null, title: vacia ? "Se completa en la etapa " + p.etapa : null, texto: p.nombre });
+      b.addEventListener("click", function () { ir(p.id); });
+      b.addEventListener("keydown", function (ev) {
+        var n = PESTANAS.length, k = null;
+        if (ev.key === "ArrowRight") k = (i + 1) % n;
+        else if (ev.key === "ArrowLeft") k = (i + n - 1) % n;
+        else if (ev.key === "Home") k = 0;
+        else if (ev.key === "End") k = n - 1;
+        if (k === null) return;
+        ev.preventDefault();
+        ir(PESTANAS[k].id);
+        botones[k].focus();
+      });
+      botones.push(b);
+      barraPestanas.appendChild(b);
+
+      var contenidoPanel = vacia
+        ? [caja(p.nombre, [el("p", { class: "suave", texto: "Se completa en la etapa " + p.etapa + "." })])]
+        : VISTAS[p.id]();
+      var panel = el("div", { role: "tabpanel", id: "panel-" + p.id, "aria-labelledby": "tab-" + p.id, tabindex: "0" }, contenidoPanel);
+      paneles.push(panel);
+      main.appendChild(panel);
+    });
+
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      ev.preventDefault();
+      ir(a.getAttribute("href").slice(1), true);
+    });
+    function segunAncla() { if (!mostrar(location.hash.slice(1))) mostrar("resumen"); }
+    window.addEventListener("hashchange", segunAncla);
+    window.addEventListener("popstate", segunAncla);
+    segunAncla();
+  }
+
+  armar();
+})();
+</script>
+</body>
+</html>

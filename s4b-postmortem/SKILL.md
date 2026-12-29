@@ -42,6 +42,7 @@ tengas una.)
 |---|---|
 | `{NEGOCIO}/postmortem.md` | **Escribe** (formato canónico, Paso 1) |
 | `{NEGOCIO}/workspace/checklist-cierre.md` | **Escribe** (checklist operativo, Paso 3) |
+| `{NEGOCIO}/0.plan.md` y documento del piloto | **Actualiza** con los estados y el resultado final |
 | `workspace/operacion-gates.md` | **Lee** (log de reportes, veredictos de gate) |
 | `runs/{fecha}-{NEGOCIO}.json` | **Lee** (números de cada etapa citados en el postmortem) |
 | Tu propia base de conocimiento (notas de proceso, memoria, docs de referencia) | **Puede escribir** en el Paso 4 (destilado), solo lo genérico reusable |
@@ -66,6 +67,7 @@ tengas una.)
 - **Desactivar las tareas programadas** del piloto (reporte periódico, triage de respuestas). No dejarlas activas "por si acaso": una tarea programada de un piloto cerrado reporta sobre nada y confunde.
 - **Rotar credenciales compartidas** que circularon durante el piloto (API keys, tokens, accesos que vio el partner o terceros). Si alguna quedó pendiente de rotar durante la operación, este es el punto de no-retorno para hacerlo.
 - **Archivar el workspace viejo** (versiones descartadas, workspace v1 si hubo un v2, backups de reportes) a una subcarpeta `archive/` interna del proyecto, no a un archivo global si el proyecto entero sigue vivo por otras razones.
+- **Dejar el documento del piloto con el resultado final:** cerrar los estados en `0.plan.md`, completar `cierre` (`resultado` y `fecha`) en `documento-piloto.json` y rehacer la página ([`reference/documento-piloto.md`](../reference/documento-piloto.md)). Sin datos de contactos ni del acuerdo.
 - **Completar `runs/` del skill con los veredictos finales.** Si alguna etapa quedó con `gate_superado` sin resolver o notas incompletas, cerrarla acá.
 
 **Paso 4 [LATENT]: Destilado a destinos.** Cada aprendizaje del postmortem va a UN destino, no a todos por las dudas:
