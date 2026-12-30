@@ -3,6 +3,7 @@
 
 Uso:
     python3 verificar_base.py --datos CARPETA [--n 20] [--semilla 1]
+    python3 verificar_base.py --datos CARPETA --senales     (las primeras 15 frases, para leerlas)
 """
 
 import argparse
@@ -21,6 +22,7 @@ def main():
     ap.add_argument("--datos", required=True)
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--semilla", type=int, default=None)
+    ap.add_argument("--senales", action="store_true", help="muestra las frases de las señales; las juzga una persona")
     a = ap.parse_args()
     datos = comun.carpeta(a.datos)
     ruta = os.path.join(datos, "base-con-mail.csv")
@@ -28,6 +30,12 @@ def main():
         sys.exit("Falta base-con-mail.csv: corré armar_base.py primero.")
     with open(ruta, newline="", encoding="utf-8") as f:
         filas = list(csv.DictReader(f))
+    if a.senales:
+        con = [r for r in filas if r.get("senal")]
+        print(f"filas con señal: {len(con)} de {len(filas)}")
+        for r in con[:15]:
+            print(f"{r['senal']} | {r['nombre'][:40]} | «{r['frase_senal']}» | {r['fuente_senal']}")
+        return
     muestra = random.Random(a.semilla).sample(filas, min(a.n, len(filas)))
     bien = 0
     for r in muestra:

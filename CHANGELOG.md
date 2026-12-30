@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.13.0 (2026-12-29)
+
+- **Señales de la web de cada prospecto (opcional).** `base-de-prospectos` puede guardar un dato que el
+  negocio escribe en su web, como «sumate al equipo», para que el mail tenga un motivo propio. Cada señal
+  lleva la frase textual y la página: sin frase no hay señal. Las palabras se eligen por rubro en
+  `config.json`, y `verificar_base.py --senales` muestra las primeras 15 para leerlas antes de usarlas.
+- **Señales de la web de cada competidor.** `s1a` suma `scripts/senales_players.py`: lee la portada y la
+  página de precios, sin costo, y anota si miden avisos en Meta o Google, si muestran precio, casos o prueba
+  gratis y si buscan gente. Es una pista para volver a mirar, no prueba que hoy pauten.
+- **Primero el mapa gratis.** El orden sugerido para buscar negocios es OpenStreetMap y después el scraper
+  pago. Todavía no hay script para OpenStreetMap.
+
 ## 1.12.0 (2026-12-29)
 
 - **El documento del piloto.** Una página con seis pestañas (Resumen, Plan, Contenido, Guía, Competencia y
