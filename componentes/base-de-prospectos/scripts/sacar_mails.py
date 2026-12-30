@@ -3,6 +3,7 @@
 
 Guarda un resultado por sitio en webs.jsonl: una segunda corrida no repite sitios.
 Solo toma mails escritos en la página. No adivina ninguno.
+Si config.json trae «senales», guarda también cada señal con su frase textual y su URL.
 
 Uso:
     python3 sacar_mails.py --datos CARPETA
@@ -67,8 +68,17 @@ def paginas_de_contacto(texto, base):
     return salida
 
 
-def visitar(url, pausa):
+def visitar(url, pausa, patrones=None):
     res = {"dominio": comun.host(url), "web": url, "emails": {}, "error": None}
+    if patrones:
+        res["senales"] = []
+
+    def sumar_senales(texto, donde):
+        ya = {s["senal"] for s in res.get("senales", [])}
+        faltan = {k: v for k, v in (patrones or {}).items() if k not in ya}
+        if faltan:
+            res["senales"] += comun.senales_de(texto, faltan, donde)
+
     try:
         texto, final = bajar(url)
     except Exception as e:
@@ -76,6 +86,7 @@ def visitar(url, pausa):
         return res
     for m in mails_de(texto):
         res["emails"].setdefault(m, final)
+    sumar_senales(texto, final)
     for pagina in paginas_de_contacto(texto, final):
         time.sleep(pausa)
         try:
@@ -84,6 +95,7 @@ def visitar(url, pausa):
             continue
         for m in mails_de(t2):
             res["emails"].setdefault(m, f2)
+        sumar_senales(t2, f2)
     return res
 
 
@@ -94,7 +106,14 @@ def main():
     datos = comun.carpeta(a.datos)
     cfg = comun.config(datos)
     ruta = os.path.join(datos, "webs.jsonl")
-    hechos = {r.get("clave") or r["dominio"] for r in comun.leer_jsonl(ruta)}
+    patrones = cfg.get("senales") or {}
+    for nombre, patron in patrones.items():
+        try:
+            re.compile(patron)
+        except re.error as e:
+            raise SystemExit(f"FRENO: la señal «{nombre}» de config.json está mal escrita ({e})")
+    # si se agregan señales, los sitios visitados antes se vuelven a visitar una vez
+    hechos = {r.get("clave") or r["dominio"] for r in comun.leer_jsonl(ruta) if not patrones or "senales" in r}
     compartidos = cfg.get("hosts_compartidos", [])
     saltear = cfg.get("hosts_sin_email", [])
 
@@ -109,18 +128,20 @@ def main():
 
     pausa = float(cfg.get("pausa_segundos", 1.5))
     print(f"webs a visitar: {len(webs)} (ya visitadas: {len(hechos)})", flush=True)
-    con_mail = 0
+    con_mail = con_senal = 0
     with open(ruta, "a", encoding="utf-8") as f:
         for i, (clave, url) in enumerate(webs.items(), 1):
-            r = visitar(url, pausa)
+            r = visitar(url, pausa, patrones)
             r["clave"] = clave
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
             f.flush()
             con_mail += bool(r["emails"])
+            con_senal += bool(r.get("senales"))
             if i % 25 == 0:
                 print(f"  {i}/{len(webs)} · con mail: {con_mail}", flush=True)
             time.sleep(pausa)
-    print(f"listo: {con_mail} de {len(webs)} webs con mail")
+    print(f"listo: {con_mail} de {len(webs)} webs con mail"
+          + (f", {con_senal} con alguna señal" if patrones else ""))
 
 
 if __name__ == "__main__":

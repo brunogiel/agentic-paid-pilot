@@ -1,8 +1,10 @@
 """Funciones que comparten los scripts de la base de prospectos."""
 
 import csv
+import html
 import json
 import os
+import re
 import sys
 from urllib.parse import urlparse
 
@@ -60,3 +62,26 @@ def host(url):
 
 def en_lista(h, lista):
     return any(h == x or h.endswith("." + x) for x in lista)
+
+
+def texto_visible(crudo):
+    """Lo que lee una persona: sin código, estilos ni etiquetas."""
+    t = re.sub(r"(?is)<(script|style|noscript|template)\b[^>]*>.*?</\1\s*>", " ", crudo)
+    t = re.sub(r"(?s)<!--.*?-->", " ", t)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", t))).strip()
+
+
+def senales_de(crudo, patrones, url, margen=60):
+    """Una entrada por señal encontrada, con la frase textual y la página. Sin frase no hay señal."""
+    visible, salida = texto_visible(crudo), []
+    for nombre, patron in patrones.items():
+        m = re.search(patron, visible, re.I)
+        if not m or not m.group(0).strip():
+            continue
+        desde, hasta = max(0, m.start() - margen), min(len(visible), m.end() + margen)
+        while 0 < desde and visible[desde - 1] != " ":
+            desde -= 1
+        while hasta < len(visible) and visible[hasta] != " ":
+            hasta += 1
+        salida.append({"senal": nombre, "frase": visible[desde:hasta].strip(), "url": url})
+    return salida

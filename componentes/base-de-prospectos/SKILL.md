@@ -51,7 +51,7 @@ Seguí [reference.md](reference.md). Sirve para las tres opciones: cambia solo d
 
 ## Output esperado
 
-En una carpeta fuera del repo: `base-con-mail.csv` (con código y URL de origen), `base-sin-mail.csv` (teléfono o Instagram), y el resumen de cuántas filas se descartaron y por qué.
+En una carpeta fuera del repo: `base-con-mail.csv` (con código, URL de origen y, si se configuró, una señal con su frase textual), `base-sin-mail.csv` (teléfono o Instagram), y el resumen de cuántas filas se descartaron y por qué.
 
 ## Success metrics
 

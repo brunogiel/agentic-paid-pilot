@@ -43,6 +43,18 @@ python3 scripts/sacar_mails.py --datos ~/datos-prospectos
 
 Visita la portada y hasta 3 páginas de contacto, con pausa entre pedidos. Saltea redes y directorios. No desactiva la verificación de certificados: una web con el certificado roto queda sin mail.
 
+### Señales (opcional)
+
+Una señal es un dato que el negocio escribe en su web y que da un motivo para escribirle: tiene puntos de venta, suma gente, ofrece turnos. En `config.json`, `senales` lleva un nombre y las palabras a buscar, en orden de importancia. Borralo si no lo usás.
+
+- `sacar_mails.py` guarda cada señal con la **frase textual** y la página. Sin frase no hay señal.
+- `armar_base.py` suma las columnas `senal`, `frase_senal` y `fuente_senal`.
+- **Leé las primeras 15 antes de usarlas:** `verificar_base.py --datos ~/datos-prospectos --senales`. Si varias no sostienen la señal, ajustá las palabras y volvé a correr con `webs.jsonl` borrado.
+- **«No encontré» no es «no tienen».** Nunca escribas en un mail que al negocio le falta algo porque el script no lo vio.
+- Una señal que aparece en casi todas las webs no sirve: no dice por qué escribirle a ese.
+
+Medido en una prueba: con palabras amplias («nuestros clientes», «distribuidores») el script marcó más de la mitad de unas 100 webs, y al leer una muestra solo una de cada cuatro sostenía la señal. Con palabras precisas marcó menos del 10%, y leídas una por una estaban bien. Es un solo rubro: el tuyo pide sus propias palabras.
+
 ## 3. Armar la base
 
 ```bash
@@ -97,7 +109,7 @@ Son dos casos. Tu rubro puede dar otra cosa: por eso se prueba una zona.
 
 Depende del actor que elijas. Uno que solo trae los negocios, más `sacar_mails.py` corriendo en tu computadora, suele salir mucho más barato que uno que además busca los contactos. A cambio tarda más.
 
-Los mapas abiertos (OpenStreetMap) sirven como fuente gratis para sumar filas, no para armar toda la lista: traen pocos mails.
+**Orden sugerido:** primero OpenStreetMap, que es gratis; si no alcanza, el scraper de mapas. OpenStreetMap trae pocos contactos: en una consulta de un rubro minorista, cerca de 1 de cada 10 lugares tenía alguno y 1 de cada 100 tenía mail. El kit todavía no trae un script para consultarlo.
 
 ## Antes de escribirles
 

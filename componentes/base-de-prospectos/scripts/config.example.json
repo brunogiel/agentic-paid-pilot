@@ -12,6 +12,10 @@
   "hosts_compartidos": ["sites.google.com", "business.site", "negocio.site", "wixsite.com", "webnode.es", "wordpress.com"],
   "excluir_emails_dominio": [],
   "pausa_segundos": 1.5,
+  "senales": {
+    "turno_online": "agend[aá] tu (?:reunión|consulta)|reserv[aá] tu (?:reunión|consulta)",
+    "suma_gente": "trabaj[aá] con nosotros|sumate al equipo"
+  },
   "mapas": {
     "actor": "apt_marble~google-maps-scraper",
     "pais": "ar",

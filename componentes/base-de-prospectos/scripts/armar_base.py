@@ -27,7 +27,7 @@ GENERICOS = ("info", "contacto", "contact", "hola", "hello", "consultas", "admin
              "recepcion", "administracion", "mail", "office", "ventas", "turnos")
 EMAIL_OK = re.compile(r"^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$")
 COLUMNAS = ["ref", "nombre", "categoria", "zona", "email", "telefono", "instagram", "web",
-            "fuente_email", "mail_otro_dominio", "mapa", "fecha"]
+            "fuente_email", "mail_otro_dominio", "mapa", "fecha", "senal", "frase_senal", "fuente_senal"]
 _mx = {}
 
 
@@ -214,6 +214,9 @@ def main():
         if not (email or tel or ig):
             descartes["sin mail, teléfono ni Instagram"] += 1
             continue
+        # la primera señal según el orden de config.json; sin frase textual no hay señal
+        halladas = {s["senal"]: s for s in webs.get(clave, {}).get("senales") or [] if s.get("frase")}
+        senal = next((halladas[k] for k in cfg.get("senales") or {} if k in halladas), {})
         candidatos.append({
             "nombre": nombre, "categoria": categoria, "zona": it.get("zona") or "", "email": email,
             "telefono": it.get("telefono") or "", "instagram": f"https://instagram.com/{ig}" if ig else "",
@@ -221,6 +224,8 @@ def main():
             "fuente_email": fuentes.get(email, ""),
             "mail_otro_dominio": "sí" if email and prioridad(email, propio) >= 3 else "",
             "mapa": it.get("mapa") or "", "fecha": it.get("fecha") or "",
+            "senal": senal.get("senal", ""), "frase_senal": senal.get("frase", ""),
+            "fuente_senal": senal.get("url", ""),
             "_dom": propio, "_tel": tel, "_ig": ig,
         })
 
@@ -252,7 +257,7 @@ def main():
         with open(ruta, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=COLUMNAS, extrasaction="ignore")
             w.writeheader()
-            w.writerows({k: celda(v) if k in ("nombre", "categoria", "zona") else v for k, v in f.items()}
+            w.writerows({k: celda(v) if k in ("nombre", "categoria", "zona", "frase_senal") else v for k, v in f.items()}
                         for f in grupo)
         print(f"{nombre_csv}: {len(grupo)}")
     print(f"lugares leídos: {len(lugares)}")

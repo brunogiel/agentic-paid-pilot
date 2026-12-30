@@ -45,6 +45,11 @@ de arreglarlo, en orden:
 Lo que nunca va: que cada subagente traiga su propio número de amenaza y el padre los ordene como
 si fueran la misma escala.
 
+**Paso 2b [DET] — Señales de la web de cada player.** Con la lista en un JSON (`[{"nombre", "links"}]`), correr `python3 scripts/senales_players.py competidores.json --salida senales.json`. Lee portada y página de precios, sin costo, y anota si mide avisos en Meta o Google, si muestra precio, casos, prueba gratis y si busca gente. Cada señal lleva su frase y su URL.
+- **Leer las frases del JSON antes de pasarlas al mapa.** «Precio» puede ser el de un producto o una cifra de un caso. El precio del mapa lo sigue poniendo quien lee.
+- **Tener el código de avisos no prueba que hoy pauten:** es una pista para volver a mirar la Biblioteca de Meta. Sirve sobre todo con los que figuran «no visto».
+- **Vacío es «no visto», nunca «no tiene».**
+
 **Paso 3 [LATENT] — Síntesis "3 movimientos".** Destilar todo en los 3 movimientos que nadie está haciendo bien hoy y que el piloto va a explotar. Es el output más accionable de la etapa.
 
 **Paso 4 [LATENT] — Audiencias + benchmarks.** Volcar a `1.research.md` el targeting pagado (Google signals + Meta targeting, alimentado por la skill de sizing) y los benchmarks de paid del rubro (CPL, CR, close rate, CAC/LTV estimados con fuente).
